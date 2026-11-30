@@ -2,11 +2,11 @@
 
 from copy import deepcopy
 import json
-import stat
 
 import httpx
 import pytest
 
+from cross_platform import assert_private_file_mode_on_posix
 from group_c_interpreter import interpret_group_c
 from interpreter import Budget, InterpretationError
 from source import GROUP_C, Source
@@ -70,7 +70,7 @@ def test_invalid_semantics_stop_after_one_paid_response(tmp_path, alter):
     assert saved["proposal"] == output
     assert "reason" in saved and "response_id" in saved
     assert "offline-test-key" not in diagnostic.read_text()
-    assert stat.S_IMODE(diagnostic.stat().st_mode) == 0o600
+    assert_private_file_mode_on_posix(diagnostic)
 
 
 def test_structural_repair_is_bounded_and_accounted(tmp_path):
