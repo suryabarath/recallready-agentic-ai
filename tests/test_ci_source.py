@@ -10,6 +10,7 @@ import sys
 import pytest
 
 from source import DEFAULT_ARCHIVE
+from cross_platform import assert_private_file_mode_on_posix
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "prepare_ci_source.py"
@@ -27,7 +28,7 @@ def test_restore_exact_zip_with_private_permissions(tmp_path):
     ci_source.restore_archive(encoded_archive(), target)
     assert target.read_bytes() == DEFAULT_ARCHIVE.read_bytes()
     assert hashlib.sha256(target.read_bytes()).hexdigest() == ci_source.EXPECTED_SHA256
-    assert target.stat().st_mode & 0o777 == 0o600
+    assert_private_file_mode_on_posix(target)
     assert list(target.parent.iterdir()) == [target]
 
 

@@ -12,6 +12,7 @@ from development_inventory import (CASES, CATALOG_COLUMNS, INVENTORY, MANIFEST,
                                    load_development_package, prepare_development_inventory)
 from source import DEVELOPMENT_RECORDS, Source
 from test_inventory_match import _make_row
+from cross_platform import assert_private_file_mode_on_posix
 
 
 @pytest.fixture
@@ -63,7 +64,8 @@ def test_select_exact_rows_preserve_strings_and_source(tmp_path, generated):
     assert manifest["counts"] == {"recalls": 18, "inventory_sets": 18, "inventory_rows": 36}
     assert {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in package.iterdir()} == hashes
     assert {p.name for p in output.iterdir()} == {INVENTORY, CASES, MANIFEST}
-    assert all(p.stat().st_mode & 0o777 == 0o600 for p in output.iterdir())
+    for path in output.iterdir():
+        assert_private_file_mode_on_posix(path)
 
 
 @pytest.mark.parametrize("change", ["missing", "duplicate", "wrong_split", "wrong_snapshot", "label_column"])
