@@ -10,6 +10,9 @@ readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dynamic = ["dependencies"]
 
+[project.optional-dependencies]
+ui = ["streamlit==1.51.0"]
+
 [tool.setuptools]
 packages = ["demo"]
 py-modules = [
@@ -38,6 +41,7 @@ py-modules = [
     "qdrant_a1",
     "reviews",
     "source",
+    "streamlit_app",
     "validation"
 ]
 

@@ -13,7 +13,7 @@ candidate; a later package migration can be reviewed separately.
 | Agent 3 | `a3_agent.py` | Produce deterministic actions for human review. |
 | Agent 4 | `a4_checks.py`, `a4_agent.py` | Audit the plan and evidence. |
 | Coordinator and contracts | `coordinator.py`, `case_state.py`, `corrections.py`, `models.py` | Route stages, validate shared state, and bound corrections. |
-| Offline demonstration | `demo/runner.py`, `demo/offline_fixtures.py` | Run three labelled fixture-backed routes through the real local workflow. |
+| Offline demonstration | `demo/runner.py`, `demo/offline_fixtures.py`, `streamlit_app.py` | Run three labelled fixture-backed routes through the real local workflow and optional UI. |
 
 `tests/` contains assertions and compatibility entry points.
 `scripts/` contains preparation and live development utilities.
