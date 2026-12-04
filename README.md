@@ -50,9 +50,10 @@ FDA ZIP -> exact evidence store -> filtered vector retrieval -> A1 interpretatio
 | A4 | Audit evidence/inventory/plan consistency; optional semantic critic | `a4_checks.py`, `a4_agent.py` |
 | Coordinator | Route typed results and limit targeted correction to one | `coordinator.py`, `case_state.py`, `corrections.py` |
 | Diagnostics | Capture rejected A1 proposals privately when enabled | `a1_diagnostics.py` |
+| Offline demo | Run three fixture-backed coordinator routes through the same local validation and agent code | `demo/runner.py`, `demo/offline_fixtures.py`, `tests/a2_development_demo.py` |
 
-Keep the complete flat module layout, `tests/` and `docs/` together.
-The offline demo imports reviewed test helpers.
+Keep the complete flat module layout, `demo/`, `tests/` and `docs/` together.
+The CLI and tests use the shared demo runner; simulated responses are labelled in `demo/offline_fixtures.py`.
 
 ## Prerequisites and data access
 

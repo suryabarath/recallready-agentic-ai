@@ -7,16 +7,14 @@ import json
 import httpx
 import pytest
 
+from demo.offline_fixtures import EXAMPLES, client_for, fixture_output, points_for, retriever_for
 from a1_service import A1RunError, RETRIEVAL_QUERY, run_a1
 from fda_store import FDAStore, build_fda_store
 from interpreter import Budget
 from qdrant_a1 import COLLECTION, QdrantA1, QdrantA1Error
 from reviews import load_reviews
 from source import DEVELOPMENT_RECORDS, FIELDS, GROUP_A, GROUP_C
-from test_group_b import expected_result
-from test_group_c_contract import example
-from test_group_c_interpreter import proposal as group_c_proposal
-from test_interpreter import EXAMPLES, REVIEW_PATH, client_for
+from test_interpreter import REVIEW_PATH
 
 
 @pytest.fixture
@@ -26,37 +24,6 @@ def store(tmp_path):
     with FDAStore(path) as opened:
         yield opened
 
-
-def points_for(store, recall):
-    record = store.lookup(recall, snapshot_id=store.snapshot_id)
-    points = []
-    for field in FIELDS:
-        evidence = store.resolve(f"EV-{recall}-{field.upper()}", recall_number=recall,
-                                 event_id=record["event_id"], snapshot_id=store.snapshot_id)
-        points.append(dict(id=evidence.point_id, score=0.75, payload={
-            key: getattr(evidence, key) for key in
-            ("evidence_id", "recall_number", "event_id", "snapshot_id", "field_name")
-        }))
-        points[-1]["payload"]["source_system"] = "openFDA_food_enforcement"
-    return points
-
-
-def retriever_for(store, points, calls):
-    def transport(method, path, body):
-        calls.append((method, path, body))
-        return {"result": {"points": points}}
-    return QdrantA1("https://example.qdrant.io", "dummy-qdrant-key", store, transport=transport)
-
-
-def fixture_output(store, recall):
-    if recall in GROUP_C:
-        return group_c_proposal(store, recall), example(store, recall)[0]
-    expected = (EXAMPLES[GROUP_A.index(recall)] if recall in GROUP_A
-                else expected_result(store, recall))
-    proposal = dict(identifiers=[{key: item[key] for key in ("kind", "value", "evidence_ids")}
-                                for item in expected["facts"]["identifiers"]],
-                    uncertainties=expected["facts"]["uncertainties"])
-    return proposal, expected
 
 
 @pytest.mark.parametrize("recall", DEVELOPMENT_RECORDS)

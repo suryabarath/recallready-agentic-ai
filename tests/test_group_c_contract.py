@@ -5,104 +5,12 @@ from copy import deepcopy
 import pytest
 from pydantic import ValidationError
 
+from demo.offline_fixtures import ADDITIONAL_PAIRS, GROUP_C_EXAMPLES as EXAMPLES, example
 from group_c_contract import ContractError, validate_group_c_result
 from interpreter import InterpretationError, interpret, main
 from source import FIELDS, GROUP_C, Source
 from validation import _PRODUCT_ITEM, _PRODUCT_UPC
 
-
-EXAMPLES = {
-    "H-1388-2026": ("lot_date", "LOT 00000ZRAA1  EXP 08/15/2026",
-                    (("lot", "00000ZRAA1"), ("date", "08/15/2026"))),
-    "H-1361-2026": ("state_code_date", "Illinois: TFIC207, 8/7/2026",
-                    (("state", "Illinois"), ("code", "TFIC207"), ("date", "8/7/2026"))),
-    "H-1396-2026": ("code_date", "L6080C SEP 20 2027",
-                    (("code", "L6080C"), ("date", "SEP 20 2027"))),
-    "F-0536-2021": ("date_range", "04/20/2021 thru Use By:  05/04/2021",
-                    (("range_start", "04/20/2021"), ("range_end", "05/04/2021"))),
-    "F-2413-2017": ("lot_date", "3516 / 1/3/2018",
-                    (("lot", "3516"), ("date", "1/3/2018"))),
-}
-ADDITIONAL_PAIRS = {
-    "H-1361-2026": [
-        ("Illinois", "TFIC209", "8/9/2026"),
-        ("Illinois", "TFIC211", "8/11/2026"),
-        ("Texas", "TFTX209", "8/9/2026"),
-        ("Texas", "TFTX211", "8/11/2026"),
-        ("Texas", "TFTX213U11", "8/13/2026"),
-        ("Texas", "TFTX216", "8/16/2026"),
-    ],
-    "H-1396-2026": [("L6079C", "SEP 19 2027")],
-    "F-2413-2017": [
-        ("3525", "1/10/2 018"), ("3536", "1/16/2018"),
-        ("3553", "1/26/2018"), ("3571", "2/6/2018"),
-        ("3537", "1/16/2018"), ("3570", "2/6/2018"),
-    ],
-}
-
-
-def example(source, recall):
-    record = source.lookup(recall, snapshot_id=source.snapshot_id)
-    context = dict(recall_number=recall, event_id=record["event_id"], snapshot_id=source.snapshot_id)
-    fields = {}
-    for field in FIELDS:
-        evidence = source.resolve(f"EV-{recall}-{field.upper()}", **context)
-        fields[field] = dict(original_text=evidence.original_text,
-                             evidence_id=evidence.evidence_id, point_id=evidence.point_id)
-    for field in ("recalling_firm", "classification"):
-        fields[field] = dict(original_text=record.get(field), evidence_id=None, point_id=None)
-    base = dict(contract_version="0.1-proposed", snapshot_id=source.snapshot_id,
-                event_id=record["event_id"], source_fields=fields,
-                facts=dict(recall_number=recall, product_name=record["product_description"],
-                           recalling_firm=record["recalling_firm"],
-                           recall_reason=record["reason_for_recall"],
-                           classification=record["classification"], identifiers=[],
-                           uncertainties=["Group C relationships require human review."],
-                           evidence_ids=[fields[f]["evidence_id"] for f in FIELDS]))
-    product = record["product_description"]
-    for kind, pattern in (("upc", _PRODUCT_UPC), ("other", _PRODUCT_ITEM)):
-        for match in pattern.finditer(product):
-            base["facts"]["identifiers"].append(dict(
-                kind=kind, value=match.group(1), scope_note=product,
-                evidence_ids=[fields["product_description"]["evidence_id"]],
-            ))
-    relations = []
-    if recall in EXAMPLES:
-        kind, span, parts = EXAMPLES[recall]
-        if recall == "H-1361-2026":
-            span = "TFIC207, 8/7/2026"
-        start = record["code_info"].index(span)
-        relations.append(dict(kind=kind, evidence_id=fields["code_info"]["evidence_id"],
-                              start=start, end=start + len(span), source_span=span,
-                              parts=[dict(role=role, value=value) for role, value in parts]))
-    if recall == "H-1388-2026":
-        span = "LOT 00000ZUAD2  EXP 08/18/2026"
-        start = record["code_info"].index(span)
-        relations.append(dict(kind="lot_date", evidence_id=fields["code_info"]["evidence_id"],
-                              start=start, end=start + len(span), source_span=span,
-                              parts=[dict(role="lot", value="00000ZUAD2"),
-                                     dict(role="date", value="08/18/2026")]))
-    for values in ADDITIONAL_PAIRS.get(recall, []):
-        if recall == "H-1361-2026":
-            state, code, date = values
-            span = code + ", " + date
-            start = record["code_info"].index(span)
-            end = start + len(span)
-            kind = "state_code_date"
-            parts = (("state", state), ("code", code), ("date", date))
-        else:
-            code, date = values
-            span = (code + " " + date) if recall == "H-1396-2026" else (code + " / " + date)
-            start = record["code_info"].index(span)
-            end = start + len(span)
-            kind = "code_date" if recall == "H-1396-2026" else "lot_date"
-            parts = ((("code", code), ("date", date)) if recall == "H-1396-2026"
-                     else (("lot", code), ("date", date)))
-        relations.append(dict(kind=kind, evidence_id=fields["code_info"]["evidence_id"],
-                              start=start, end=end, source_span=record["code_info"][start:end],
-                              parts=[dict(role=role, value=value) for role, value in parts]))
-    return dict(contract_version="0.2-group-c-provisional", base=base,
-                relations=relations), context
 
 
 @pytest.mark.parametrize("recall", GROUP_C)

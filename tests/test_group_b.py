@@ -10,6 +10,7 @@ import httpx
 from openai import OpenAI
 import pytest
 
+from demo.offline_fixtures import EVENTS, IDENTIFIERS, SNAPSHOT, context, eid, expected_result
 from citations import CitationError, validate_citation, validate_literal_identifier
 from interpreter import Budget, interpret, main
 from source import (
@@ -19,25 +20,7 @@ from source import (
 from validation import ContractError, validate_result
 
 
-SNAPSHOT = "FDA-FOOD-2026-10-23-USER-SNAPSHOT"
-EVENTS = dict(zip(GROUP_B, ("92067", "92215", "92421", "93135", "91355", "99538")))
 PREFIX = "RecallReady_Agent1_FDA_18_Starter/"
-IDENTIFIERS = {
-    "F-0818-2023": (("upc", "8904067712635", "code_info"),
-                     ("lot", "US3-12", "code_info")),
-    "F-0882-2023": (("batch", "2-401", "code_info"),),
-    "F-1025-2023": (("batch", "101097", "code_info"),),
-    "F-0011-2024": (("lot", "23194", "code_info"),
-                     ("expiry_date", "13/JAN/2025", "code_info"),
-                     ("upc", "858788004495", "code_info")),
-    "F-0332-2023": (("upc", "855099007764", "product_description"),
-                     ("lot", "022422SRB", "code_info"),
-                     ("expiry_date", "2/24/2024", "code_info")),
-    "H-1273-2026": (("upc", "194346207961", "product_description"),
-                     ("lot", "LB028ACP04", "code_info"),
-                     ("expiry_date", "January 28, 2027", "code_info")),
-}
-
 
 @pytest.fixture(scope="module")
 def source():
@@ -57,57 +40,6 @@ def raw():
         {p["evidence_id"]: p for p in passages if p["recall_number"] in GROUP_B},
     )
 
-
-def context(recall):
-    return dict(recall_number=recall, event_id=EVENTS[recall], snapshot_id=SNAPSHOT)
-
-
-def eid(recall, field="code_info"):
-    return f"EV-{recall}-{field.upper()}"
-
-
-def expected_result(source, recall):
-    """Assemble canonical envelope plus explicit reviewed Group B identifiers."""
-    ctx = context(recall)
-    record = source.lookup(**ctx)
-    passages = {field: source.resolve(eid(recall, field), **ctx) for field in FIELDS}
-    source_fields = {
-        field: dict(
-            original_text=passage.original_text,
-            evidence_id=passage.evidence_id,
-            point_id=passage.point_id,
-        )
-        for field, passage in passages.items()
-    }
-    source_fields.update(
-        recalling_firm=dict(original_text=record["recalling_firm"], evidence_id=None, point_id=None),
-        classification=dict(original_text=record["classification"], evidence_id=None, point_id=None),
-    )
-    identifiers = [
-        dict(
-            kind=kind,
-            value=value,
-            scope_note=record[field],
-            evidence_ids=[eid(recall, field)],
-        )
-        for kind, value, field in IDENTIFIERS[recall]
-    ]
-    return dict(
-        contract_version="0.1-proposed",
-        snapshot_id=SNAPSHOT,
-        event_id=record["event_id"],
-        facts=dict(
-            recall_number=recall,
-            product_name=record["product_description"],
-            recalling_firm=record["recalling_firm"],
-            recall_reason=record["reason_for_recall"],
-            classification=record["classification"],
-            identifiers=identifiers,
-            uncertainties=[],
-            evidence_ids=[eid(recall, field) for field in FIELDS],
-        ),
-        source_fields=source_fields,
-    )
 
 
 @pytest.mark.parametrize("recall", GROUP_B)

@@ -7,20 +7,11 @@ import httpx
 import pytest
 
 from cross_platform import assert_private_file_mode_on_posix
+from demo.offline_fixtures import group_c_proposal as proposal, client_for
 from group_c_interpreter import interpret_group_c
 from interpreter import Budget, InterpretationError
 from source import GROUP_C, Source
-from test_group_c_contract import example
-from test_interpreter import client_for
 
-
-def proposal(source, recall):
-    envelope, _ = example(source, recall)
-    identifiers = [{key: item[key] for key in ("kind", "value", "evidence_ids")}
-                   for item in envelope["base"]["facts"]["identifiers"]]
-    return dict(identifiers=identifiers, uncertainties=envelope["base"]["facts"]["uncertainties"],
-                relations=[{key: relation[key] for key in ("kind", "evidence_id", "source_span", "parts")}
-                           for relation in envelope["relations"]])
 
 
 @pytest.mark.parametrize("recall", GROUP_C)

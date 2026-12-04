@@ -8,12 +8,12 @@ import httpx
 from openai import OpenAI
 import pytest
 
+from demo.offline_fixtures import EXAMPLES, client_for
 from interpreter import Budget, InterpretationError, interpret, main
 from source import GROUP_A, Source
 from reviews import load_reviews
 
 
-EXAMPLES = json.loads((Path(__file__).resolve().parents[1] / 'docs/task02b_group_a_review_examples.json').read_text())
 
 
 def proposal(index=0):
@@ -21,23 +21,6 @@ def proposal(index=0):
     return dict(identifiers=[{k: i[k] for k in ('kind', 'value', 'evidence_ids')}
                              for i in facts['identifiers']], uncertainties=facts['uncertainties'])
 
-
-def client_for(outputs, seen):
-    def respond(request):
-        seen.append(json.loads(request.content))
-        item = outputs.pop(0)
-        if isinstance(item, Exception):
-            raise item
-        text, status = item
-        return httpx.Response(200, json=dict(id='resp_test', object='response', created_at=1,
-            model='gpt-6-luna', status=status,
-            output=[dict(type='message', id='msg_test', role='assistant', status='completed',
-                         content=[dict(type='output_text', text=text, annotations=[])])],
-            usage=dict(input_tokens=4000, output_tokens=2000, total_tokens=6000,
-                       input_tokens_details=dict(cached_tokens=0),
-                       output_tokens_details=dict(reasoning_tokens=1500))))
-    return OpenAI(api_key='offline-test-key', max_retries=0,
-                  http_client=httpx.Client(transport=httpx.MockTransport(respond)))
 
 
 def run(client, budget, index=0):
