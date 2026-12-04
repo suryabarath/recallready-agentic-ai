@@ -6,7 +6,10 @@ Plans and audits retain human review; the program performs no stock actions or s
 
 ## Current version
 
-The verified application baseline is `3e9f72f`, merged through PR #7 on 27 November 2026.
+The current application revision is `7fbc14c`, merged through PR #9 on 30 November 2026.
+PR #8 updated evaluator documentation. PR #9 made file-permission tests portable
+between Windows and POSIX systems. The earlier `3e9f72f` recovery tag remains
+available:
 Recovery tag: [`a1-a4-diagnostics-verified-2026-11-27`](https://github.com/suryabarath/recallready-agentic-ai/tree/a1-a4-diagnostics-verified-2026-11-27).
 
 A1–A4 integration, opt-in targeted corrections and private A1 validation diagnostics are implemented.
@@ -14,7 +17,15 @@ Member 1 confirmed A3/A4 owner review and reported no unique changes needing add
 This is team-reported confirmation, separate from automated verification.
 
 Scope: **18 development recalls, 72 FDA passages and 36 synthetic inventory rows**.
-The runnable offline demo is a terminal command; there is no Streamlit application or installed-package entry point.
+The supported evaluator workflow is the packaged `run_demo.py --verify` command.
+The offline Streamlit interface is in a separate local integration checkout and
+is not part of this revision.
+
+The 1 December live run used this exact application revision. It attempted
+all 18 records with live Qdrant retrieval and OpenAI interpretation. All 18 A1
+outputs passed source validation. Eight cases reached A2–A4, ten stopped for
+A1 human review, and all 18 finished at human review. The complete per-record
+report is supplied with the evaluator code package as historical run evidence.
 
 ## Code flow and important modules
 
@@ -46,9 +57,12 @@ The CLI and tests use the shared demo runner; simulated responses are labelled i
 
 ## Prerequisites and data access
 
-Use **Python 3.13**, Git and a new virtual environment. Python 3.13 is used in the
-recorded macOS verification and hosted Ubuntu CI. Installing packages requires internet;
-the offline tests/demo need no API credentials.
+Use **Python 3.13**. The evaluator ZIP contains its own launcher and the approved
+development inputs. On first run, it creates a local virtual environment and
+downloads the declared dependencies. The offline tests and demonstration require
+no Git checkout or API credentials. Start with the package's `START_HERE.md`.
+
+For development from a Git clone, use Git and a new virtual environment.
 
 A clone does **not** include runtime datasets. Obtain approved inputs from Member 1:
 [data access and placement guide](data/README.md). A working evaluator download link
@@ -85,8 +99,8 @@ python3.13 -m venv .venv
 .venv/bin/python -m pip check
 ```
 
-To select the exact application baseline, use
-`git switch --detach a1-a4-diagnostics-verified-2026-11-27`.
+To reproduce the current application revision from a clone, use
+`git switch --detach 7fbc14c1f1780c5d7472bdf66d9118b9df896076`.
 See the [evaluator guide](docs/EVALUATOR_RUN_GUIDE.md) for Windows substitutions.
 
 ### 2. Place and validate approved inputs
@@ -123,7 +137,10 @@ checks all 72 passages. An alternative original-package selection command is in
   -q -p no:cacheprovider --tb=short
 ```
 
-Recorded post-merge results: **1,168 regression passes** and **75 explicit development checks**.
+Recorded PR #9 package results on macOS: **1,168 regression passes** and
+**75 explicit development checks**. A teammate reported working Windows
+execution; a result for the exact newly distributed ZIP should be recorded
+with that ZIP's SHA-256.
 The four excluded modules contain **21 historical full-package inventory-dependent tests**;
 they remain outside this selection and are not counted as passed. Plain `pytest` includes them.
 The 75 checks cover 18 records in four configurations, a SQLite round trip and two demo tests.
@@ -193,11 +210,21 @@ Keep credentials, runtime states, raw diagnostics and ledgers outside public com
 
 ## Results, limits and reference documents
 
-The original 27 November live batch had 17 validated A1 results: eight completed A1–A4
-and nine stopped for A1 review. One record, F-1472-2024, stopped unresolved.
-A **separate single-record live follow-up** validated its whole phrase as `other`
-with uncertainty and ended at human review. The original batch remains unchanged;
-the follow-up is not an 18/18 rerun.
+The original 27 November live batch had 17 validated A1 results. A separate
+single-record follow-up validated F-1472-2024 with uncertainty. These are
+historical runs. The newer **1 December PR #9 batch** attempted all 18 records.
+Its 18 A1 results validated against the source. Three A2 cases matched, five
+returned no-match, and ten stopped before A2 for A1 review. The eight cases
+that reached A2 also reached A3 and the live A4 critic. All 18 finished at
+human review, with no unresolved cases. The batch recorded 26 settled OpenAI
+requests, an estimated USD 0.006428 in OpenAI usage, and zero workflow
+corrections. The estimate excludes Qdrant charges and taxes.
+
+Source-valid results can still differ in interpretation. H-0579-2025 had a
+different uncertainty route from its offline fixture, and F-0332-2023 gained
+uncertainty in the live output. Review the complete per-record states before
+making a claim about those identifiers. The live run was on macOS against
+the Windows-compatible PR #9 revision; it was not a native Windows live run.
 
 Independent held-out accuracy, repeated live stability, live correction execution,
 durable approval/resumption, stock actions and production hosting remain unverified
