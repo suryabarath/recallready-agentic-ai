@@ -18,8 +18,8 @@ This is team-reported confirmation, separate from automated verification.
 
 Scope: **18 development recalls, 72 FDA passages and 36 synthetic inventory rows**.
 The supported evaluator workflow is the packaged `run_demo.py --verify` command.
-The offline Streamlit interface is in a separate local integration checkout and
-is not part of this revision.
+The optional offline Streamlit interface is `streamlit_app.py`. Its run guide
+is in `docs/STREAMLIT_RUN_GUIDE.md`; the existing v3 ZIP predates this UI.
 
 The 1 December live run used the v3 application revision. It attempted
 all 18 records with live Qdrant retrieval and OpenAI interpretation. All 18 A1
@@ -51,6 +51,7 @@ FDA ZIP -> exact evidence store -> filtered vector retrieval -> A1 interpretatio
 | Coordinator | Route typed results and limit targeted correction to one | `coordinator.py`, `case_state.py`, `corrections.py` |
 | Diagnostics | Capture rejected A1 proposals privately when enabled | `a1_diagnostics.py` |
 | Offline demo | Run three fixture-backed coordinator routes through the same local validation and agent code | `demo/runner.py`, `demo/offline_fixtures.py`, `tests/a2_development_demo.py` |
+| Optional interface | Show the offline routes and validated case details | `streamlit_app.py`, `docs/STREAMLIT_RUN_GUIDE.md` |
 
 Keep the complete flat module layout, `demo/`, `tests/` and `docs/` together.
 The CLI and tests use the shared demo runner; simulated responses are labelled in `demo/offline_fixtures.py`.
@@ -100,7 +101,7 @@ python3.13 -m venv .venv
 .venv/bin/python -m pip check
 ```
 
-To reproduce the current application revision from a clone, use
+To reproduce the v3 application revision from a clone, use
 `git switch --detach 7fbc14c1f1780c5d7472bdf66d9118b9df896076`.
 See the [evaluator guide](docs/EVALUATOR_RUN_GUIDE.md) for Windows substitutions.
 
@@ -169,6 +170,15 @@ Use a new output directory each time; the runner refuses to overwrite results.
 This demo uses **simulated OpenAI/Qdrant responses** with real local source validation,
 SQLite, matching, planning and coordinator code. A4 performs its deterministic audit.
 There are no project API charges for this command.
+
+## Optional offline Streamlit interface
+
+Install the optional UI dependency with `.venv/bin/python -m pip install -e '.[ui]'
+and run `.venv/bin/python -m streamlit run streamlit_app.py`. It uses the same
+selected development package and shared offline runner as the CLI. No OpenAI
+or Qdrant request is made. See the [Streamlit run guide](docs/STREAMLIT_RUN_GUIDE.md)
+for Windows commands, input paths and verification. The v3 evaluator ZIP does
+not include this interface.
 
 ## Optional live execution
 
