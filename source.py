@@ -6,6 +6,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 from uuid import UUID
 from zipfile import ZipFile
@@ -25,7 +26,9 @@ GROUP_C = (
 )
 DEVELOPMENT_RECORDS = GROUP_A + GROUP_B + GROUP_C
 FIELDS = ("product_description", "code_info", "reason_for_recall", "distribution_pattern")
+_archive_override = os.environ.get("RECALLREADY_FDA_ARCHIVE")
 DEFAULT_ARCHIVE = (
+    Path(_archive_override) if _archive_override else
     Path(__file__).resolve().parent.parent / "project_reference"
     / "RecallReady_Agent1_FDA_18_Starter.zip"
 )
