@@ -14,7 +14,7 @@ from qdrant_a1 import QdrantA1
 from source import FIELDS, GROUP_A, GROUP_B, GROUP_C
 from validation import _PRODUCT_ITEM, _PRODUCT_UPC
 
-EXAMPLES = json.loads((Path(__file__).resolve().parents[1] / "docs/task02b_group_a_review_examples.json").read_text())
+EXAMPLES = json.loads(Path(__file__).with_name("group_a_review_examples.json").read_text(encoding="utf-8"))
 
 SNAPSHOT = "FDA-FOOD-2026-10-23-USER-SNAPSHOT"
 EVENTS = dict(zip(GROUP_B, ("92067", "92215", "92421", "93135", "91355", "99538")))

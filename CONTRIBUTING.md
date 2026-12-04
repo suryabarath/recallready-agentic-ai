@@ -1,9 +1,12 @@
 # Contributing to RecallReady
 
 Start each task from the latest `main`, create a focused branch, and open a
-pull request targeting `main`. Use names such as `feature/a3-planner` or
-`fix/a2-package-comparison`. Each branch contains the application; branch
-names describe the work, not separate deployed agents.
+pull request targeting `main`. Use names such as `agent3/planner` or
+`fix/inventory-package-comparison`. Each branch contains the application; branch
+names describe the work, not separate deployed agents. Use `agent1/<task>`,
+`agent2/<task>`, `agent3/<task>` and `agent4/<task>` for agent-owned changes.
+Use `refactor/<task>`, `feature/<task>`, `fix/<task>` and `docs/<task>`
+for shared work. Keep historical branch names until their work is merged.
 
 Keep unrelated agent work in separate pull requests. Coordinate changes to
 `case_state.py` and `coordinator.py` with the integration owner. Preserve the
@@ -18,7 +21,8 @@ only after verifying their work is merged; retain agreed recovery tags.
 
 ## Offline verification
 
-Install `requirements.txt` in a local virtual environment. Keep the original
+Install the project with `python -m pip install -e .` in a local virtual environment.
+The `pyproject.toml` metadata reads the pinned dependencies from `requirements.txt`. Keep the original
 FDA starter ZIP at `../project_reference/RecallReady_Agent1_FDA_18_Starter.zip`.
 Run from the repository root:
 

@@ -8,12 +8,15 @@ Does not inject FDA recall facts or evaluation labels.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import sqlite3
 
 
 
+_inventory_override = os.environ.get("RECALLREADY_INVENTORY_JSON")
 DEFAULT_INVENTORY_JSON = (
+    Path(_inventory_override) if _inventory_override else
     Path(__file__).resolve().parent.parent / "02_retailer_inventory_SYNTHETIC.json"
 )
 

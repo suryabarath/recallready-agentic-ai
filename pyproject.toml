@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77,<85"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recallready"
+version = "1.0.1"
+description = "Evidence-grounded FDA food recall development workflow"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["demo"]
+py-modules = [
+    "a1_diagnostics",
+    "a1_run",
+    "a1_service",
+    "a1_trace",
+    "a2_agent",
+    "a3_agent",
+    "a4_agent",
+    "a4_checks",
+    "case_state",
+    "citations",
+    "coordinator",
+    "corrections",
+    "development_inventory",
+    "embedding_inputs",
+    "fda_store",
+    "group_c_contract",
+    "group_c_interpreter",
+    "interpreter",
+    "inventory_loader",
+    "inventory_match",
+    "inventory_store",
+    "models",
+    "qdrant_a1",
+    "reviews",
+    "source",
+    "validation"
+]
+
+[tool.setuptools.package-data]
+demo = ["group_a_review_examples.json"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

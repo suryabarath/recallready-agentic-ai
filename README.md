@@ -6,10 +6,10 @@ Plans and audits retain human review; the program performs no stock actions or s
 
 ## Current version
 
-The current application revision is `7fbc14c`, merged through PR #9 on 30 November 2026.
-PR #8 updated evaluator documentation. PR #9 made file-permission tests portable
-between Windows and POSIX systems. The earlier `3e9f72f` recovery tag remains
-available:
+The v3 evaluator package uses application revision `7fbc14c` from PR #9.
+Later refactor work is reviewed in separate PRs. PR #9 made file-permission
+tests portable between Windows and POSIX systems. The earlier `3e9f72f`
+recovery tag remains available:
 Recovery tag: [`a1-a4-diagnostics-verified-2026-11-27`](https://github.com/suryabarath/recallready-agentic-ai/tree/a1-a4-diagnostics-verified-2026-11-27).
 
 A1–A4 integration, opt-in targeted corrections and private A1 validation diagnostics are implemented.
@@ -21,7 +21,7 @@ The supported evaluator workflow is the packaged `run_demo.py --verify` command.
 The offline Streamlit interface is in a separate local integration checkout and
 is not part of this revision.
 
-The 1 December live run used this exact application revision. It attempted
+The 1 December live run used the v3 application revision. It attempted
 all 18 records with live Qdrant retrieval and OpenAI interpretation. All 18 A1
 outputs passed source validation. Eight cases reached A2–A4, ten stopped for
 A1 human review, and all 18 finished at human review. The complete per-record
@@ -54,6 +54,7 @@ FDA ZIP -> exact evidence store -> filtered vector retrieval -> A1 interpretatio
 
 Keep the complete flat module layout, `demo/`, `tests/` and `docs/` together.
 The CLI and tests use the shared demo runner; simulated responses are labelled in `demo/offline_fixtures.py`.
+The [module map](docs/MODULE_MAP.md) identifies agent ownership and the installable layout.
 
 ## Prerequisites and data access
 
@@ -73,7 +74,7 @@ recallready/
 ├── project_reference/
 │   └── RecallReady_Agent1_FDA_18_Starter.zip
 └── code_workspace/                  Git checkout
-    ├── *.py, requirements.txt, scripts/, tests/, docs/
+    ├── *.py, pyproject.toml, requirements.txt, demo/, scripts/, tests/, docs/
     └── runtime/a2_development_18_v1/
         ├── inventory_development.json
         ├── cases_development.json
@@ -95,7 +96,7 @@ cd recallready
 git clone https://github.com/suryabarath/recallready-agentic-ai.git code_workspace
 cd code_workspace
 python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -e .
 .venv/bin/python -m pip check
 ```
 
