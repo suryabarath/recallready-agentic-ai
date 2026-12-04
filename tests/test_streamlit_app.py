@@ -1,0 +1,70 @@
+"""Streamlit interaction checks without external services."""
+
+import json
+from pathlib import Path
+
+from langsmith import get_tracing_context
+from streamlit.testing.v1 import AppTest
+
+from demo import runner
+
+
+APP = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+
+
+def test_offline_demo_displays_cases_and_preserves_review_boundary(monkeypatch):
+    calls = []
+
+    def fake_demo(package, output, *, enable_a3, enable_a4):
+        assert get_tracing_context()["enabled"] is False
+        calls.append((package, enable_a3, enable_a4))
+        output.mkdir()
+        cases = []
+        for route, recall in runner.DEMO_CASES.items():
+            filename = route + ".json"
+            (output / filename).write_text(json.dumps({
+                "a1": {"status": "validated"},
+                "a2": None if route == "human_review" else {"status": route},
+                "a3": None if route == "human_review" else {"status": "planned"},
+                "a4": None if route == "human_review" else {"verdict": "human_review"},
+                "review_reason": "Review required",
+            }), encoding="utf-8")
+            cases.append({
+                "route": route, "recall_number": recall, "state_file": filename,
+                "case_status": "human_review", "a1_status": "validated",
+                "a2_status": "not_run_requires_A1_review" if route == "human_review" else route,
+                "a3_status": "not_run" if route == "human_review" else "planned",
+                "a4_verdict": "not_run" if route == "human_review" else "human_review",
+            })
+        return {"cases": cases}
+
+    monkeypatch.setenv("RECALLREADY_DEVELOPMENT_PACKAGE", "/tmp/approved-demo-package")
+    monkeypatch.setattr(runner, "create_demo", fake_demo)
+    app = AppTest.from_file(str(APP), default_timeout=120).run()
+    assert not app.exception
+    app.button[0].click().run()
+    assert not app.exception
+    assert len(calls) == 1 and calls[0] == (Path("/tmp/approved-demo-package"), True, True)
+    assert app.selectbox[0].options == list(runner.DEMO_CASES.values())
+    assert [metric.value for metric in app.metric] == [
+        "validated", "matched", "planned", "human review",
+    ]
+    app.selectbox[0].set_value(runner.DEMO_CASES["human_review"]).run()
+    assert not app.exception
+    assert [metric.value for metric in app.metric] == [
+        "validated", "not run requires A1 review", "not run", "not run",
+    ]
+    assert len(calls) == 1
+
+
+def test_failed_rerun_clears_previous_results(monkeypatch):
+    def fail(*args, **kwargs):
+        raise ValueError("fixture unavailable")
+
+    monkeypatch.setattr(runner, "create_demo", fail)
+    app = AppTest.from_file(str(APP), default_timeout=120).run()
+    app.session_state["demo_result"] = ({"cases": []}, {})
+    app.button[0].click().run()
+    assert not app.exception
+    assert "fixture unavailable" in app.error[0].value
+    assert not app.selectbox
