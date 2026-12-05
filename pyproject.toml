@@ -38,6 +38,7 @@ py-modules = [
     "inventory_match",
     "inventory_store",
     "models",
+    "paths",
     "qdrant_a1",
     "reviews",
     "source",

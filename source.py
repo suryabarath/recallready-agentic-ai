@@ -11,6 +11,8 @@ from pathlib import Path
 from uuid import UUID
 from zipfile import ZipFile
 
+from paths import DEFAULT_FDA_ARCHIVE
+
 
 GROUP_A = (
     "H-0011-2027", "F-1542-2023", "F-1472-2024",
@@ -29,8 +31,7 @@ FIELDS = ("product_description", "code_info", "reason_for_recall", "distribution
 _archive_override = os.environ.get("RECALLREADY_FDA_ARCHIVE")
 DEFAULT_ARCHIVE = (
     Path(_archive_override) if _archive_override else
-    Path(__file__).resolve().parent.parent / "project_reference"
-    / "RecallReady_Agent1_FDA_18_Starter.zip"
+    DEFAULT_FDA_ARCHIVE
 )
 _PREFIX = "RecallReady_Agent1_FDA_18_Starter/"
 

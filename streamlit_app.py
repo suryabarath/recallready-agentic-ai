@@ -9,9 +9,9 @@ import streamlit as st
 from langsmith import tracing_context
 
 from demo.runner import create_demo
+from paths import DEFAULT_DEVELOPMENT_PACKAGE
 
-ROOT = Path(__file__).resolve().parent
-DEFAULT_PACKAGE = ROOT / "runtime" / "a2_development_18_v1"
+DEFAULT_PACKAGE = DEFAULT_DEVELOPMENT_PACKAGE
 STAGES = (
     ("A1", "Read and validate recall evidence", "a1", "status"),
     ("A2", "Compare selected inventory", "a2", "status"),

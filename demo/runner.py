@@ -14,7 +14,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-ROOT = Path(__file__).resolve().parents[1]
+from paths import DEFAULT_DEVELOPMENT_PACKAGE
 
 from case_state import CaseState
 from coordinator import A1Coordinator
@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--development-package", type=Path,
-        default=ROOT / "runtime" / "a2_development_18_v1",
+        default=DEFAULT_DEVELOPMENT_PACKAGE,
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--enable-a3", action="store_true", help="Include deterministic A3 review planning")

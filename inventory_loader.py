@@ -12,12 +12,14 @@ import os
 from pathlib import Path
 import sqlite3
 
+from paths import DEFAULT_FULL_INVENTORY
+
 
 
 _inventory_override = os.environ.get("RECALLREADY_INVENTORY_JSON")
 DEFAULT_INVENTORY_JSON = (
     Path(_inventory_override) if _inventory_override else
-    Path(__file__).resolve().parent.parent / "02_retailer_inventory_SYNTHETIC.json"
+    DEFAULT_FULL_INVENTORY
 )
 
 INVENTORY_COLUMNS = (
