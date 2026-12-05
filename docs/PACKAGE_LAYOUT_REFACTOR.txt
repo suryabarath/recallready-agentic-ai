@@ -1,0 +1,18 @@
+RecallReady package layout migration
+Baseline: cb57f0b954a9b556d5e42a6f408daf0a1d931cd7
+Recovery tag: rc6-verified-pre-refactor-2026-12-05
+Branch: refactor/package-layout
+
+Stage 1 baseline on macOS:
+1170 selected regression tests passed.
+75 development checks and 1 Streamlit integration check passed.
+Three representative offline routes completed; complete states are saved locally
+under runtime/refactor_verification/baseline_demo.
+21 historical full-inventory tests remain outside the selection.
+
+Stage 2:
+Copied the existing release tools into scripts/release so a clone includes them.
+The builder still requires the original checksum-verified v3 baseline archive
+for historical evidence. Later package migration will make this dependency
+explicit in the release guide.
+No change to agent policy, source evidence, or schemas is intended.
