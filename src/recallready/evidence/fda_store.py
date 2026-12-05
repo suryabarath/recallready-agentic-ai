@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 from uuid import UUID
 
-from recallready.source import DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, FIELDS, Evidence, Source, SourceError
+from recallready.evidence.source import DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, FIELDS, Evidence, Source, SourceError
 
 
 class StoreError(SourceError):

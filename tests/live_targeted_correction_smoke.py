@@ -20,15 +20,15 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from recallready.case_state import CaseState
-from recallready.coordinator import A1Coordinator
-from recallready.development_inventory import load_development_package
-from recallready.fda_store import FDAStore
-from recallready.inventory_loader import build_inventory_store
-from recallready.inventory_store import InventoryStore
-from recallready.interpreter import Budget
-from recallready.qdrant_a1 import QdrantA1
-from recallready.source import Source
+from recallready.coordinator.case_state import CaseState
+from recallready.coordinator.workflow import A1Coordinator
+from recallready.agent2.development_inventory import load_development_package
+from recallready.evidence.fda_store import FDAStore
+from recallready.agent2.inventory_loader import build_inventory_store
+from recallready.agent2.inventory_store import InventoryStore
+from recallready.agent1.interpreter import Budget
+from recallready.evidence.qdrant_a1 import QdrantA1
+from recallready.evidence.source import Source
 
 
 RECALL = "H-0011-2027"

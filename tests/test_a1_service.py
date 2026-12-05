@@ -8,12 +8,12 @@ import httpx
 import pytest
 
 from recallready.demo.offline_fixtures import EXAMPLES, client_for, fixture_output, points_for, retriever_for
-from recallready.a1_service import A1RunError, RETRIEVAL_QUERY, run_a1
-from recallready.fda_store import FDAStore, build_fda_store
-from recallready.interpreter import Budget
-from recallready.qdrant_a1 import COLLECTION, QdrantA1, QdrantA1Error
-from recallready.reviews import load_reviews
-from recallready.source import DEVELOPMENT_RECORDS, FIELDS, GROUP_A, GROUP_C
+from recallready.agent1.service import A1RunError, RETRIEVAL_QUERY, run_a1
+from recallready.evidence.fda_store import FDAStore, build_fda_store
+from recallready.agent1.interpreter import Budget
+from recallready.evidence.qdrant_a1 import COLLECTION, QdrantA1, QdrantA1Error
+from recallready.agent1.reviews import load_reviews
+from recallready.evidence.source import DEVELOPMENT_RECORDS, FIELDS, GROUP_A, GROUP_C
 from test_interpreter import REVIEW_PATH
 
 

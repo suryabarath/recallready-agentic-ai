@@ -17,17 +17,17 @@ from typing import Annotated, Literal, Self
 from openai import OpenAI, OpenAIError
 from pydantic import Field, TypeAdapter, ValidationError, model_validator
 
-from recallready.a1_run import A1RunEnvelope
-from recallready.a1_trace import (
+from recallready.agent1.run import A1RunEnvelope
+from recallready.agent1.trace import (
     ModelCallTrace,
     RunRecorder,
     active_run,
     request_started,
     response_received,
 )
-from recallready.a2_agent import A2RunEnvelope
-from recallready.a3_agent import A3RunEnvelope
-from recallready.a4_checks import (
+from recallready.agent2.agent import A2RunEnvelope
+from recallready.agent3.agent import A3RunEnvelope
+from recallready.agent4.checks import (
     A4Error,
     A4ErrorCode,
     A4ErrorStage,
@@ -40,11 +40,11 @@ from recallready.a4_checks import (
     RevisionTarget,
     run_deterministic_checks,
 )
-from recallready.fda_store import FDAStore
-from recallready.group_c_contract import GroupCResult
-from recallready.interpreter import Budget, InterpretationError
-from recallready.inventory_store import InventoryStore
-from recallready.models import EvidenceIDs, Nonblank, StrictModel
+from recallready.evidence.fda_store import FDAStore
+from recallready.agent1.group_c_contract import GroupCResult
+from recallready.agent1.interpreter import Budget, InterpretationError
+from recallready.agent2.inventory_store import InventoryStore
+from recallready.contracts.models import EvidenceIDs, Nonblank, StrictModel
 
 __all__ = [
     "A3RunEnvelope",

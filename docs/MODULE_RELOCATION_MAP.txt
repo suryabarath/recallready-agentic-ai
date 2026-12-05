@@ -1,0 +1,28 @@
+Module relocation map (RC6 -> structured layout)
+
+a1_diagnostics.py -> src/recallready/agent1/diagnostics.py
+a1_run.py -> src/recallready/agent1/run.py
+a1_service.py -> src/recallready/agent1/service.py
+a1_trace.py -> src/recallready/agent1/trace.py
+a2_agent.py -> src/recallready/agent2/agent.py
+a3_agent.py -> src/recallready/agent3/agent.py
+a4_agent.py -> src/recallready/agent4/agent.py
+a4_checks.py -> src/recallready/agent4/checks.py
+case_state.py -> src/recallready/coordinator/case_state.py
+citations.py -> src/recallready/evidence/citations.py
+coordinator.py -> src/recallready/coordinator/workflow.py
+corrections.py -> src/recallready/coordinator/corrections.py
+development_inventory.py -> src/recallready/agent2/development_inventory.py
+embedding_inputs.py -> src/recallready/evidence/embedding_inputs.py
+fda_store.py -> src/recallready/evidence/fda_store.py
+group_c_contract.py -> src/recallready/agent1/group_c_contract.py
+group_c_interpreter.py -> src/recallready/agent1/group_c_interpreter.py
+interpreter.py -> src/recallready/agent1/interpreter.py
+inventory_loader.py -> src/recallready/agent2/inventory_loader.py
+inventory_match.py -> src/recallready/agent2/inventory_match.py
+inventory_store.py -> src/recallready/agent2/inventory_store.py
+models.py -> src/recallready/contracts/models.py
+qdrant_a1.py -> src/recallready/evidence/qdrant_a1.py
+reviews.py -> src/recallready/agent1/reviews.py
+source.py -> src/recallready/evidence/source.py
+validation.py -> src/recallready/agent1/validation.py

@@ -5,10 +5,10 @@ from typing import Literal
 
 from pydantic import Field
 
-from recallready.citations import CitationError, validate_citation, validate_literal_identifier
-from recallready.models import A1Result, Nonblank, StrictModel
-from recallready.source import Evidence, FIELDS, GROUP_C, Source, SourceError
-from recallready.validation import ContractError, _unavailable, require_labeled_product_identifiers
+from recallready.evidence.citations import CitationError, validate_citation, validate_literal_identifier
+from recallready.contracts.models import A1Result, Nonblank, StrictModel
+from recallready.evidence.source import Evidence, FIELDS, GROUP_C, Source, SourceError
+from recallready.agent1.validation import ContractError, _unavailable, require_labeled_product_identifiers
 
 
 class RelationPart(StrictModel):

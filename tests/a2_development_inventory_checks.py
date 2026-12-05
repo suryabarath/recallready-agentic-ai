@@ -11,13 +11,13 @@ from pathlib import Path
 
 import pytest
 
-from recallready.case_state import CaseState
-from recallready.coordinator import A1Coordinator
-from recallready.development_inventory import INVENTORY, load_development_package
-from recallready.interpreter import Budget
-from recallready.inventory_loader import build_inventory_store
-from recallready.inventory_store import InventoryStore
-from recallready.source import DEVELOPMENT_RECORDS, GROUP_C
+from recallready.coordinator.case_state import CaseState
+from recallready.coordinator.workflow import A1Coordinator
+from recallready.agent2.development_inventory import INVENTORY, load_development_package
+from recallready.agent1.interpreter import Budget
+from recallready.agent2.inventory_loader import build_inventory_store
+from recallready.agent2.inventory_store import InventoryStore
+from recallready.evidence.source import DEVELOPMENT_RECORDS, GROUP_C
 from test_a1_service import fixture_output, points_for, retriever_for
 from test_interpreter import client_for
 

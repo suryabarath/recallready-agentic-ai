@@ -7,8 +7,8 @@ from zipfile import ZipFile
 
 import pytest
 
-from recallready.citations import CitationError, validate_citation, validate_literal_identifier
-from recallready.source import DEFAULT_ARCHIVE, Evidence, FIELDS, GROUP_A, Source, SourceError
+from recallready.evidence.citations import CitationError, validate_citation, validate_literal_identifier
+from recallready.evidence.source import DEFAULT_ARCHIVE, Evidence, FIELDS, GROUP_A, Source, SourceError
 
 
 SNAPSHOT = "FDA-FOOD-2026-10-23-USER-SNAPSHOT"

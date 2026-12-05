@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from a2_development_demo import DEMO_CASES, create_demo
-from recallready.case_state import CaseState
+from recallready.coordinator.case_state import CaseState
 
 
 DEVELOPMENT_PACKAGE = (

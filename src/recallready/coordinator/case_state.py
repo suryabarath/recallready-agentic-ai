@@ -4,14 +4,14 @@ from typing import Literal, Self
 
 from pydantic import Field, model_validator
 
-from recallready.a1_run import A1RunEnvelope, RunError
-from recallready.a2_agent import A2Error, A2RunEnvelope
-from recallready.a3_agent import A3Error, A3RunEnvelope, validate_plan_against_a2
-from recallready.a4_agent import A4RunEnvelope
-from recallready.a4_checks import A4Error
-from recallready.corrections import CorrectionRequest, build_correction, validate_a1_correction
-from recallready.group_c_contract import GroupCResult
-from recallready.models import Nonblank, StrictModel
+from recallready.agent1.run import A1RunEnvelope, RunError
+from recallready.agent2.agent import A2Error, A2RunEnvelope
+from recallready.agent3.agent import A3Error, A3RunEnvelope, validate_plan_against_a2
+from recallready.agent4.agent import A4RunEnvelope
+from recallready.agent4.checks import A4Error
+from recallready.coordinator.corrections import CorrectionRequest, build_correction, validate_a1_correction
+from recallready.agent1.group_c_contract import GroupCResult
+from recallready.contracts.models import Nonblank, StrictModel
 
 
 class CaseRequest(StrictModel):

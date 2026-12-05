@@ -10,9 +10,9 @@ from pathlib import Path
 import httpx
 from openai import OpenAI
 
-from recallready.qdrant_a1 import QdrantA1
-from recallready.source import FIELDS, GROUP_A, GROUP_B, GROUP_C
-from recallready.validation import _PRODUCT_ITEM, _PRODUCT_UPC
+from recallready.evidence.qdrant_a1 import QdrantA1
+from recallready.evidence.source import FIELDS, GROUP_A, GROUP_B, GROUP_C
+from recallready.agent1.validation import _PRODUCT_ITEM, _PRODUCT_UPC
 
 EXAMPLES = json.loads(Path(__file__).with_name("group_a_review_examples.json").read_text(encoding="utf-8"))
 

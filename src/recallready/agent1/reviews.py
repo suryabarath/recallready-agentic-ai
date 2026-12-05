@@ -3,10 +3,10 @@ from copy import deepcopy
 import json
 from pathlib import Path
 
-from recallready.models import Nonblank, StrictModel
-from recallready.source import Source
-from recallready.citations import validate_literal_identifier
-from recallready.validation import ContractError, HumanLotApproval, _ambiguous_lot_segment
+from recallready.contracts.models import Nonblank, StrictModel
+from recallready.evidence.source import Source
+from recallready.evidence.citations import validate_literal_identifier
+from recallready.agent1.validation import ContractError, HumanLotApproval, _ambiguous_lot_segment
 
 
 class LotReview(StrictModel):

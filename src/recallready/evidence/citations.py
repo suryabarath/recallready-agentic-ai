@@ -2,7 +2,7 @@
 
 import re
 
-from recallready.source import Evidence, Source, SourceError
+from recallready.evidence.source import Evidence, Source, SourceError
 
 
 class CitationError(ValueError):

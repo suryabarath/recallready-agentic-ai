@@ -16,13 +16,13 @@ from tempfile import TemporaryDirectory
 
 from recallready.paths import DEFAULT_DEVELOPMENT_PACKAGE
 
-from recallready.case_state import CaseState
-from recallready.coordinator import A1Coordinator
-from recallready.development_inventory import load_development_package
-from recallready.fda_store import FDAStore, build_fda_store
-from recallready.interpreter import Budget
-from recallready.inventory_loader import build_inventory_store
-from recallready.inventory_store import InventoryStore
+from recallready.coordinator.case_state import CaseState
+from recallready.coordinator.workflow import A1Coordinator
+from recallready.agent2.development_inventory import load_development_package
+from recallready.evidence.fda_store import FDAStore, build_fda_store
+from recallready.agent1.interpreter import Budget
+from recallready.agent2.inventory_loader import build_inventory_store
+from recallready.agent2.inventory_store import InventoryStore
 from recallready.demo.offline_fixtures import client_for, fixture_output, points_for, retriever_for
 
 

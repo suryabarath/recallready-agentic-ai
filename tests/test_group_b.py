@@ -11,13 +11,13 @@ from openai import OpenAI
 import pytest
 
 from recallready.demo.offline_fixtures import EVENTS, IDENTIFIERS, SNAPSHOT, context, eid, expected_result
-from recallready.citations import CitationError, validate_citation, validate_literal_identifier
-from recallready.interpreter import Budget, interpret, main
-from recallready.source import (
+from recallready.evidence.citations import CitationError, validate_citation, validate_literal_identifier
+from recallready.agent1.interpreter import Budget, interpret, main
+from recallready.evidence.source import (
     DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, Evidence, FIELDS, GROUP_B, Source,
     SourceError,
 )
-from recallready.validation import ContractError, validate_result
+from recallready.agent1.validation import ContractError, validate_result
 
 
 PREFIX = "RecallReady_Agent1_FDA_18_Starter/"

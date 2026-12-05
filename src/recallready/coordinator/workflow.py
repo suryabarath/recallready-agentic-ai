@@ -6,19 +6,19 @@ from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 from openai import OpenAI
 
-from recallready.a1_run import RunError, run_a1_with_trace
-from recallready.a2_agent import A2Error, run_a2
-from recallready.a3_agent import A3Error, plan_response, validate_plan_against_a2
-from recallready.a4_agent import A4RunEnvelope, run_a4
-from recallready.a4_checks import A4Error
-from recallready.case_state import CaseEvent, CaseRequest, CaseState
-from recallready.corrections import build_correction
-from recallready.fda_store import FDAStore
-from recallready.group_c_contract import GroupCResult
-from recallready.interpreter import Budget
-from recallready.inventory_store import InventoryStore
-from recallready.qdrant_a1 import QdrantA1
-from recallready.validation import HumanLotApproval
+from recallready.agent1.run import RunError, run_a1_with_trace
+from recallready.agent2.agent import A2Error, run_a2
+from recallready.agent3.agent import A3Error, plan_response, validate_plan_against_a2
+from recallready.agent4.agent import A4RunEnvelope, run_a4
+from recallready.agent4.checks import A4Error
+from recallready.coordinator.case_state import CaseEvent, CaseRequest, CaseState
+from recallready.coordinator.corrections import build_correction
+from recallready.evidence.fda_store import FDAStore
+from recallready.agent1.group_c_contract import GroupCResult
+from recallready.agent1.interpreter import Budget
+from recallready.agent2.inventory_store import InventoryStore
+from recallready.evidence.qdrant_a1 import QdrantA1
+from recallready.agent1.validation import HumanLotApproval
 
 
 def _event(name: str) -> CaseEvent:

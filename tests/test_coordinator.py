@@ -5,12 +5,12 @@ import json
 import httpx
 import pytest
 
-from recallready.a1_trace import active_run
-from recallready.case_state import CaseRequest, CaseState
-from recallready.coordinator import A1Coordinator
-from recallready.group_c_contract import GroupCResult
-from recallready.interpreter import Budget
-from recallready.source import DEVELOPMENT_RECORDS, GROUP_A, GROUP_C
+from recallready.agent1.trace import active_run
+from recallready.coordinator.case_state import CaseRequest, CaseState
+from recallready.coordinator.workflow import A1Coordinator
+from recallready.agent1.group_c_contract import GroupCResult
+from recallready.agent1.interpreter import Budget
+from recallready.evidence.source import DEVELOPMENT_RECORDS, GROUP_A, GROUP_C
 from test_a1_service import fixture_output, points_for, retriever_for, store
 from test_database_failures import track_connections
 from test_interpreter import client_for
@@ -74,7 +74,7 @@ def test_failed_a1_stops_without_automatic_retry(store, tmp_path, monkeypatch, f
 def test_unexpected_exception_is_unresolved_without_invented_trace(store, tmp_path, monkeypatch):
     def crash(*args, **kwargs):
         raise RuntimeError("secret or model content must not be exposed")
-    monkeypatch.setattr("recallready.coordinator.run_a1_with_trace", crash)
+    monkeypatch.setattr("recallready.coordinator.workflow.run_a1_with_trace", crash)
     model = []
     with client_for([], model) as client:
         result = A1Coordinator(store, retriever_for(store, [], []), client,
@@ -116,7 +116,7 @@ def test_terminal_state_cannot_remove_group_c_review_requirement(store, tmp_path
 
 
 def test_graph_has_only_a1_routes_and_disables_remote_tracing(store, tmp_path, monkeypatch):
-    from recallready import coordinator as module
+    from recallready.coordinator import workflow as module
     original = module.tracing_context
     seen = []
     def tracing(**kwargs):

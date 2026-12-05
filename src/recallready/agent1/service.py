@@ -5,17 +5,17 @@ import time
 
 from openai import OpenAI
 
-from recallready.fda_store import FDAStore
-from recallready.group_c_contract import GroupCResult
-from recallready.group_c_interpreter import interpret_group_c
-from recallready.interpreter import Budget, InterpretationError, interpret
-from recallready.models import A1Result
-from recallready.qdrant_a1 import EvidenceHit, QdrantA1
-from recallready.reviews import check_reviews
-from recallready.source import DEVELOPMENT_RECORDS, FIELDS, GROUP_C
-from recallready.validation import HumanLotApproval, validate_result
-from recallready.a1_trace import active_run, RetrievedReference
-from recallready.corrections import a1_focus_fields
+from recallready.evidence.fda_store import FDAStore
+from recallready.agent1.group_c_contract import GroupCResult
+from recallready.agent1.group_c_interpreter import interpret_group_c
+from recallready.agent1.interpreter import Budget, InterpretationError, interpret
+from recallready.contracts.models import A1Result
+from recallready.evidence.qdrant_a1 import EvidenceHit, QdrantA1
+from recallready.agent1.reviews import check_reviews
+from recallready.evidence.source import DEVELOPMENT_RECORDS, FIELDS, GROUP_C
+from recallready.agent1.validation import HumanLotApproval, validate_result
+from recallready.agent1.trace import active_run, RetrievedReference
+from recallready.coordinator.corrections import a1_focus_fields
 
 
 # Recall selection is exact. This fixed query only ranks passages within it.

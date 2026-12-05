@@ -8,9 +8,9 @@ import pytest
 
 from cross_platform import assert_private_file_mode_on_posix
 from recallready.demo.offline_fixtures import group_c_proposal as proposal, client_for
-from recallready.group_c_interpreter import interpret_group_c
-from recallready.interpreter import Budget, InterpretationError
-from recallready.source import GROUP_C, Source
+from recallready.agent1.group_c_interpreter import interpret_group_c
+from recallready.agent1.interpreter import Budget, InterpretationError
+from recallready.evidence.source import GROUP_C, Source
 
 
 

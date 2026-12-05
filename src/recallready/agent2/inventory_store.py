@@ -9,8 +9,8 @@ from pathlib import Path
 import re
 import sqlite3
 
-from recallready.inventory_loader import INVENTORY_COLUMNS
-from recallready.models import Nonblank, StrictModel
+from recallready.agent2.inventory_loader import INVENTORY_COLUMNS
+from recallready.contracts.models import Nonblank, StrictModel
 from pydantic import Field
 
 

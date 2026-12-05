@@ -6,15 +6,15 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, TypeAdapter, model_validator
 
-from recallready.a1_service import A1RunError, run_a1
-from recallready.a1_trace import RequestState, RunRecorder, RunTrace, active_run
-from recallready.fda_store import FDAStore
-from recallready.group_c_contract import GroupCResult
-from recallready.interpreter import Budget
-from recallready.models import A1Result, Nonblank, StrictModel
+from recallready.agent1.service import A1RunError, run_a1
+from recallready.agent1.trace import RequestState, RunRecorder, RunTrace, active_run
+from recallready.evidence.fda_store import FDAStore
+from recallready.agent1.group_c_contract import GroupCResult
+from recallready.agent1.interpreter import Budget
+from recallready.contracts.models import A1Result, Nonblank, StrictModel
 from openai import OpenAI
-from recallready.qdrant_a1 import COLLECTION, MODEL, QdrantA1
-from recallready.validation import HumanLotApproval
+from recallready.evidence.qdrant_a1 import COLLECTION, MODEL, QdrantA1
+from recallready.agent1.validation import HumanLotApproval
 
 
 class RunError(StrictModel):

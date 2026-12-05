@@ -9,15 +9,15 @@ from typing import Literal
 
 from pydantic import Field
 
-from recallready.a1_trace import RequestState
-from recallready.a2_agent import run_a2
-from recallready.a3_agent import validate_plan_against_a2
-from recallready.fda_store import StoreError
-from recallready.group_c_contract import GroupCResult, validate_group_c_result
-from recallready.inventory_store import InventoryStoreError
-from recallready.models import EvidenceIDs, Nonblank, StrictModel
-from recallready.source import FIELDS
-from recallready.validation import validate_result
+from recallready.agent1.trace import RequestState
+from recallready.agent2.agent import run_a2
+from recallready.agent3.agent import validate_plan_against_a2
+from recallready.evidence.fda_store import StoreError
+from recallready.agent1.group_c_contract import GroupCResult, validate_group_c_result
+from recallready.agent2.inventory_store import InventoryStoreError
+from recallready.contracts.models import EvidenceIDs, Nonblank, StrictModel
+from recallready.evidence.source import FIELDS
+from recallready.agent1.validation import validate_result
 
 
 A4Verdict = Literal["approved", "revise", "human_review", "unresolved"]

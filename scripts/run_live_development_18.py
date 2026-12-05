@@ -22,20 +22,20 @@ sys.path.insert(0, str(ROOT))
 
 from openai import OpenAI
 
-from recallready.a2_agent import run_a2
-from recallready.a1_diagnostics import capture_validation_failures
-from recallready.a3_agent import validate_plan_against_a2
-from recallready.case_state import CaseState
-from recallready.coordinator import A1Coordinator
-from recallready.development_inventory import load_development_package
-from recallready.fda_store import FDAStore
-from recallready.group_c_contract import GroupCResult, validate_group_c_result
-from recallready.interpreter import Budget
-from recallready.inventory_loader import build_inventory_store
-from recallready.inventory_store import InventoryStore
-from recallready.qdrant_a1 import COLLECTION, MODEL, QdrantA1
-from recallready.source import DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, FIELDS, GROUP_A, GROUP_B, Source
-from recallready.validation import validate_result
+from recallready.agent2.agent import run_a2
+from recallready.agent1.diagnostics import capture_validation_failures
+from recallready.agent3.agent import validate_plan_against_a2
+from recallready.coordinator.case_state import CaseState
+from recallready.coordinator.workflow import A1Coordinator
+from recallready.agent2.development_inventory import load_development_package
+from recallready.evidence.fda_store import FDAStore
+from recallready.agent1.group_c_contract import GroupCResult, validate_group_c_result
+from recallready.agent1.interpreter import Budget
+from recallready.agent2.inventory_loader import build_inventory_store
+from recallready.agent2.inventory_store import InventoryStore
+from recallready.evidence.qdrant_a1 import COLLECTION, MODEL, QdrantA1
+from recallready.evidence.source import DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, FIELDS, GROUP_A, GROUP_B, Source
+from recallready.agent1.validation import validate_result
 
 LEDGER = ROOT / "runtime/a1_usage.sqlite"
 PACKAGE = ROOT / "runtime/a2_development_18_v1"
@@ -216,8 +216,8 @@ def main():
         (args.output / "cases").mkdir(mode=0o700)
         write_private(args.output / "run_live_development_18.py", Path(__file__).read_text())
         (args.output / "application_sources").mkdir(mode=0o700)
-        for name in ("a1_diagnostics.py", "interpreter.py", "validation.py"):
-            write_private(args.output / "application_sources" / name, (ROOT / "src" / "recallready" / name).read_text())
+        for name in ("diagnostics.py", "interpreter.py", "validation.py"):
+            write_private(args.output / "application_sources" / name, (ROOT / "src" / "recallready" / "agent1" / name).read_text())
         started = datetime.now(timezone.utc).isoformat()
         clock = time.perf_counter()
         batch_id = "live18-" + str(uuid4())

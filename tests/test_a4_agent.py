@@ -5,9 +5,9 @@ import json
 import httpx
 import pytest
 
-from recallready.a1_trace import active_run
-from recallready.a4_agent import A4RunEnvelope, run_a4
-from recallready.interpreter import Budget
+from recallready.agent1.trace import active_run
+from recallready.agent4.agent import A4RunEnvelope, run_a4
+from recallready.agent1.interpreter import Budget
 from test_a1_service import store
 from test_a4_checks import upstream
 from test_interpreter import client_for
@@ -112,7 +112,7 @@ def test_deterministic_block_short_circuits_paid_critic(upstream, tmp_path):
 @pytest.mark.parametrize("mode", ["missing_usage", "settlement", "budget", "two_bad_shapes", "refusal"])
 def test_accounting_and_response_failure_modes(upstream, tmp_path, monkeypatch, mode):
     from types import SimpleNamespace
-    from recallready.interpreter import InterpretationError
+    from recallready.agent1.interpreter import InterpretationError
     seen = []
     budget = Budget(tmp_path / "critic.sqlite", limit_microdollars=1 if mode == "budget" else 1_000_000)
     if mode == "settlement":

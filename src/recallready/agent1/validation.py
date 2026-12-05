@@ -7,9 +7,9 @@ Passing these checks does not establish semantic completeness or accuracy.
 import re
 from dataclasses import dataclass
 
-from recallready.citations import CitationError, validate_citation, validate_literal_identifier
-from recallready.models import A1Result
-from recallready.source import Evidence, FIELDS, Source, SourceError
+from recallready.evidence.citations import CitationError, validate_citation, validate_literal_identifier
+from recallready.contracts.models import A1Result
+from recallready.evidence.source import Evidence, FIELDS, Source, SourceError
 
 
 class ContractError(ValueError):

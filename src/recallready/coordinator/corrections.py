@@ -5,7 +5,7 @@ from typing import Literal, Self
 
 from pydantic import Field, model_validator
 
-from recallready.models import A1Result, EvidenceIDs, Nonblank, StrictModel
+from recallready.contracts.models import A1Result, EvidenceIDs, Nonblank, StrictModel
 
 
 class CorrectionRequest(StrictModel):
