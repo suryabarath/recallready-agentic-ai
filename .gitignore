@@ -7,3 +7,8 @@ __pycache__/
 runtime/
 *.egg-info/
 build/
+outputs/
+dist/
+data/source/*.zip
+data/development/
+.ruff_cache/

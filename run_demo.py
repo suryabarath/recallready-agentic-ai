@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parent
-CODE = ROOT / "code_workspace"
+CODE = ROOT
 EXCLUDED_TESTS = (
     "tests/test_inventory_loader.py", "tests/test_inventory_store.py",
     "tests/test_a2_agent.py", "tests/test_a2_review_fixes.py",
@@ -53,6 +53,8 @@ def offline_environment():
                  "RECALLREADY_INVENTORY_JSON"):
         environment.pop(name, None)
     environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    environment["RECALLREADY_FDA_ARCHIVE"] = str(ROOT / "data/source/RecallReady_Agent1_FDA_18_Starter.zip")
+    environment["RECALLREADY_DEVELOPMENT_PACKAGE"] = str(ROOT / "data/development/18_v1")
     environment["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
     return environment
 
@@ -109,7 +111,7 @@ def main():
                 stamp.write_text(wanted + "\n", encoding="utf-8")
             run([python, "-m", "pip", "check"], log, environment)
             run([python, "-B", "-c",
-                 "from pathlib import Path; from source import Source; from development_inventory import load_development_package; s=Source(); _, cases, manifest=load_development_package(Path('runtime/a2_development_18_v1'),s); print(s.snapshot_id,manifest['counts'])"], log, environment)
+                 "from pathlib import Path; from recallready.evidence.source import Source; from recallready.agent2.development_inventory import load_development_package; s=Source(); _, cases, manifest=load_development_package(Path('data/development/18_v1'),s); print(s.snapshot_id,manifest['counts'])"], log, environment)
             if args.verify:
                 print("21 historical full-package tests are outside this selection; they are not counted as passed.")
                 base = [python, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", "--tb=short"]
@@ -124,7 +126,7 @@ def main():
                     suites = list(ET.parse(output / (name + ".xml")).getroot().iter("testsuite"))
                     info["test_results"][name] = {key: sum(int(s.attrib.get(key, 0)) for s in suites)
                                                  for key in ("tests", "failures", "errors", "skipped")}
-            run([python, "-B", "tests/a2_development_demo.py", "--enable-a3", "--enable-a4",
+            run([python, "-B", "-m", "recallready.demo.runner", "--enable-a3", "--enable-a4",
                  "--output", output / "demo"], log, environment)
             demo = output / "demo"
             files = json.loads((demo / "manifest.json").read_text(encoding="utf-8"))["files"]

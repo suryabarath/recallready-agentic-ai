@@ -17,7 +17,7 @@ INPUT_NAMES = (
     "cases_development.json",
     "manifest.json",
 )
-VERSION = "1.0.1-rc6"
+VERSION = "1.0.1-rc7"
 
 
 def git(*args: str) -> bytes:
@@ -50,11 +50,16 @@ def main() -> None:
             if name.startswith(prefix) and not name.endswith("/")
         }
     previous = json.loads(old["PACKAGE_MANIFEST.json"])
-    expected = previous["input_sha256"]
+    expected = {
+        ("data/source/RecallReady_Agent1_FDA_18_Starter.zip"
+         if name.startswith("project_reference/") else
+         "data/development/18_v1/" + name.rsplit("/", 1)[1]): checksum
+        for name, checksum in previous["input_sha256"].items()
+    }
     inputs = {
-        "project_reference/RecallReady_Agent1_FDA_18_Starter.zip": args.source_archive.read_bytes(),
+        "data/source/RecallReady_Agent1_FDA_18_Starter.zip": args.source_archive.read_bytes(),
         **{
-            "code_workspace/runtime/a2_development_18_v1/" + name:
+            "data/development/18_v1/" + name:
                 (args.development_package / name).read_bytes()
             for name in INPUT_NAMES
         },
@@ -65,16 +70,13 @@ def main() -> None:
         if digest(content) != expected[name]:
             raise ValueError("Approved input mismatch: " + name)
 
-    files = {
-        name: value for name, value in old.items()
-        if not name.startswith("code_workspace/")
-        and name not in ("START_HERE.md", "SUBMISSION_STATUS.md",
-                         "PACKAGE_MANIFEST.json", "SHA256SUMS.txt", "run_demo.py")
-    }
+    # Retain historical evidence with its original application revision.
+    files = {name: value for name, value in old.items()
+             if name.startswith("verification/")}
     with ZipFile(BytesIO(git("archive", "--format=zip", "HEAD"))) as source:
         for name in source.namelist():
             if not name.endswith("/"):
-                files["code_workspace/" + name] = source.read(name)
+                files[name] = source.read(name)
     files.update(inputs)
     revision = git("rev-parse", "HEAD").decode().strip()
     metadata = {
@@ -105,7 +107,7 @@ def main() -> None:
     if "{{" in guide:
         raise ValueError("Unrendered release-guide placeholder")
     files["START_HERE.md"] = guide.encode()
-    files["run_demo.py"] = (ROOT / "scripts" / "release" / "run_demo.py").read_bytes()
+    files["run_demo.py"] = git("show", "HEAD:run_demo.py")
     files["SUBMISSION_STATUS.md"] = (
         "# Evaluator candidate " + VERSION + "\n\n"
         "This ZIP contains A1–A4, the offline CLI and Streamlit demo, approved "

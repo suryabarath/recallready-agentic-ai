@@ -28,7 +28,7 @@ pytest_plugins = ("test_a1_service",)
 @pytest.fixture(scope="module")
 def development():
     directory = Path(os.environ.get("RECALLREADY_A2_DEVELOPMENT_DIR",
-                                   Path(__file__).resolve().parents[1] / "runtime" / "a2_development_18_v1"))
+                                   Path(__file__).resolve().parents[1] / "data" / "development" / "18_v1"))
     return load_development_package(directory)
 
 

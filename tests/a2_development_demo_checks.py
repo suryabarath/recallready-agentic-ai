@@ -15,7 +15,7 @@ from recallready.coordinator.case_state import CaseState
 
 
 DEVELOPMENT_PACKAGE = (
-    Path(__file__).resolve().parents[1] / "runtime" / "a2_development_18_v1"
+    Path(__file__).resolve().parents[1] / "data" / "development" / "18_v1"
 )
 
 

@@ -10,15 +10,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import sys
 import tempfile
 from uuid import uuid4
 
 from openai import OpenAI
-
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
 
 from recallready.coordinator.case_state import CaseState
 from recallready.coordinator.workflow import A1Coordinator

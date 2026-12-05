@@ -26,3 +26,8 @@ qdrant_a1.py -> src/recallready/evidence/qdrant_a1.py
 reviews.py -> src/recallready/agent1/reviews.py
 source.py -> src/recallready/evidence/source.py
 validation.py -> src/recallready/agent1/validation.py
+
+demo/ -> src/recallready/demo/
+streamlit_app.py implementation -> src/recallready/ui/app.py
+streamlit_app.py -> retained thin UI entry point
+paths.py -> src/recallready/paths.py

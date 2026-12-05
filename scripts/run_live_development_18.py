@@ -18,7 +18,7 @@ import time
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+
 
 from openai import OpenAI
 
@@ -38,7 +38,7 @@ from recallready.evidence.source import DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, FI
 from recallready.agent1.validation import validate_result
 
 LEDGER = ROOT / "runtime/a1_usage.sqlite"
-PACKAGE = ROOT / "runtime/a2_development_18_v1"
+PACKAGE = ROOT / "data/development/18_v1"
 FDA = ROOT / "runtime/fda_a1.sqlite"
 ADDITIONAL_MICRODOLLARS = 50_000
 

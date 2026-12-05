@@ -1,111 +1,64 @@
-# RecallReady evaluator candidate | offline setup
+# RecallReady structured evaluator: start here
 
-This candidate contains installable A1–A4 code, the selected development
-inputs, an offline CLI demonstration, and an optional Streamlit interface.
-It is a release candidate until the exact ZIP passes Windows and macOS
-verification and the team completes the report, slides, and dataset link.
+This RC7 candidate reorganizes the RC6 implementation into src/recallready/.
+Use Python 3.13.x with pip/venv and a writable folder. First installation
+requires package-download access; the offline demonstration requires no API keys.
 
-## 1. Prepare
+## Windows PowerShell
 
-Use Python **3.13.x** with pip and venv in a writable folder. First setup
-downloads Python packages. The offline run requires no Git checkout,
-OpenAI key, Qdrant key, or database service. Keep the inner FDA source ZIP
-unchanged.
+Extract the outer ZIP into a NEW directory, then open PowerShell inside the
+extracted {{FOLDER}} folder (the one containing run_demo.py):
 
-Download `{{ZIP_NAME}}` and compare its SHA-256 with the value in the
-adjacent `{{ZIP_NAME}}.sha256` file.
+    py -3.13 --version
+    py -3.13 run_demo.py --verify
 
-## 2. Extract and verify
+## macOS Terminal
 
-Windows PowerShell:
+Extract the outer ZIP into a NEW directory, then open Terminal inside the
+extracted {{FOLDER}} folder:
 
-```powershell
-py -3.13 --version
-Get-FileHash .\{{ZIP_NAME}} -Algorithm SHA256
-py -3.13 -m zipfile -e .\{{ZIP_NAME}} .
-cd .\{{FOLDER}}
-py -3.13 run_demo.py --verify
-```
+    python3.13 --version
+    python3.13 run_demo.py --verify
 
-macOS Terminal:
+Before extraction, compare the ZIP SHA-256 with its adjacent .sha256 file:
+Windows: Get-FileHash .\{{ZIP_NAME}} -Algorithm SHA256
+macOS: shasum -a 256 {{ZIP_NAME}}
 
-```bash
-python3.13 --version
-shasum -a 256 {{ZIP_NAME}}
-python3.13 -m zipfile -e {{ZIP_NAME}} .
-cd {{FOLDER}}
-python3.13 run_demo.py --verify
-```
+The launcher checks supplied file hashes, creates .venv, installs the application
+and UI, checks dependencies and inputs, runs the selected offline checks, and
+writes outputs/run_<UTC>/run_summary.json plus logs, XML and demo states.
+No activation is needed. Expected finish: OFFLINE DEMONSTRATION COMPLETED.
+Expected application revision: {{REVISION}}.
+Expected tests: 1170 regression, 75 development, 1 separate UI integration;
+zero failures/errors/skips in those selections. The same 21 historical
+full-inventory tests remain excluded and are not counted as passed.
 
-Linux uses the macOS commands with `sha256sum` for the archive hash.
-On Windows without the `py` launcher, use a Python 3.13 `python` command.
+## Open Streamlit after verification
 
-The launcher verifies every supplied file, creates
-`code_workspace/.venv`, installs the base project plus optional UI
-dependency, checks dependencies and dataset identity, runs the selected
-tests, and writes three case states. Use a new extraction folder for a
-clean evaluator run. No manual environment activation is needed.
+Windows:
+    .\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
+macOS:
+    ./.venv/bin/python -m streamlit run streamlit_app.py
 
-Expected console ending: `OFFLINE DEMONSTRATION COMPLETED`.
-The new `outputs/run_<UTC timestamp>/run_summary.json` must report
-`status: passed`, `verify_requested: true`, application revision
-`{{REVISION}}`, 1,170 passing regression tests, 75 passing development
-checks, and one passing real offline UI integration check. Each suite
-must have zero failures, errors, and skips.
+Open the localhost URL shown, press Run the three-case demo, and inspect all
+three cases. Stop the server with Ctrl+C. The interface uses offline fixture
+responses and makes no project API calls.
 
-The 21 historical tests that need a larger inventory are excluded and
-not counted as passed. External Qdrant and OpenAI responses in the offline
-demo are simulated; the run makes no project API calls. A passing run is
-software verification, not recall interpretation accuracy.
+## Inspect results and input scope
 
-## 3. Inspect the data flow
+H-0011-2027: A1 validated -> A2 matched -> A3 planned -> A4 -> human review.
+F-0818-2023: A1 validated -> A2 no-match -> A3 planned -> A4 -> human review.
+H-1388-2026: A1 validated with uncertainty -> human review before A2.
+No-match concerns only the case's two synthetic inventory rows; it does not
+establish real stock safety. Every route retains human review.
 
-Open `outputs/run_<UTC timestamp>/demo/summary.json` and its state files.
+data/source/ contains the immutable FDA ZIP, read directly without extraction.
+data/development/18_v1/ contains the approved cases, inventory and manifest.
+These cover 18 development recalls, 72 FDA passages and 36 synthetic rows.
+runtime/ holds generated live stores/usage ledgers; outputs/ holds new results.
+The FDA ZIP, selected data and credentials have separate sharing policies.
 
-| Recall | Route |
-|---|---|
-| H-0011-2027 | A1 validated, A2 matched, A3 planned, A4 audited, human review |
-| F-0818-2023 | A1 validated, A2 no-match, A3 planned, A4 audited, human review |
-| H-1388-2026 | A1 validated with uncertainty, stops for human review before A2 |
-
-Read the `a1`, `a2`, `a3`, `a4`, and top-level `status` fields in
-each state. A no-match concerns only the two selected synthetic inventory
-rows for that case; it does not mean stock is safe.
-
-## 4. Open the optional interface
-
-From the extracted package folder, after step 2:
-
-Windows PowerShell:
-
-```powershell
-.\code_workspace\.venv\Scripts\python.exe -m streamlit run .\code_workspace\streamlit_app.py
-```
-
-macOS/Linux:
-
-```bash
-./code_workspace/.venv/bin/python -m streamlit run ./code_workspace/streamlit_app.py
-```
-
-Open the local URL printed by Streamlit. Press **Run offline demo** and
-select each case. The page shows stage status, review reason and full
-validated state. It uses the same offline runner as the CLI. The automated
-UI check exercises code and widgets; a teammate should also inspect the
-interface in a real browser on both operating systems.
-
-## 5. Save verification evidence
-
-Return the entire new `outputs/run_<UTC timestamp>/` folder plus the
-outer ZIP SHA-256 to the team. It contains the run summary, execution log,
-XML test results, and three demo states with hashes. If setup fails,
-preserve the terminal error and any output folder rather than changing
-the supplied archive.
-
-`verification/live_18/` contains the historical 1 December live
-experiment on the PR #9 application. Those files are evidence of a
-different code revision and are not generated by this candidate run.
-`code_workspace/README.md` and `code_workspace/docs/STREAMLIT_RUN_GUIDE.md` explain
-module ownership and the optional UI. `DATASET_ACCESS.md` identifies
-the supplied inputs. The capstone PDF, matching presentation and working
-dataset link remain separate team deliverables.
+verification/live_18/ contains HISTORICAL live evidence from PR9, not an RC7
+live run. The final PDF, presentation and working dataset link remain team
+deliverables. Automated checks do not replace a manual browser walkthrough.
+See README.md and docs/STREAMLIT_RUN_GUIDE.md for development instructions.

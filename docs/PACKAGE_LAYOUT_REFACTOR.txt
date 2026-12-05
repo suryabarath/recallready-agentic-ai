@@ -16,3 +16,34 @@ The builder still requires the original checksum-verified v3 baseline archive
 for historical evidence. Later package migration will make this dependency
 explicit in the release guide.
 No change to agent policy, source evidence, or schemas is intended.
+
+Stages 3-6:
+Centralized paths; 268 affected checks passed before the move.
+Installed src/recallready; 1170 regression + 76 development/UI checks passed.
+Grouped agent1/agent2/agent3/agent4, evidence, contracts, coordinator and UI.
+The first grouped run found one UI rerun regression: importing create_demo by
+value retained a stale reference across imported UI invocations. Calling the
+shared runner module fixed it; original assertions were preserved.
+Final development checkout: 1170 regression + 75 development + 1 UI check passed.
+Three baseline and refactored demo summaries are identical. Full case states
+differ only in 33 execution timestamp/duration fields, checked recursively.
+No model, matching policy, literal identifier, schema field or correction limit
+was intentionally changed. Native Windows and live-provider runs are pending.
+Application and test code syntax was checked with compile() without executing
+the live scripts.
+
+Current entry points:
+python3.13 run_demo.py --verify (packaged evaluator)
+python -m recallready.demo.runner --enable-a3 --enable-a4 --output outputs/new
+python -m streamlit run streamlit_app.py
+
+First editable reinstall with --no-build-isolation failed because local
+setuptools was absent; the declared isolated-build install succeeded.
+An early read-only here-document was blocked by the sandbox; its read was
+reissued using python -c. No tests were skipped or weakened to hide failures.
+Existing 21 historical full-inventory exclusions remain unchanged.
+
+Release builder compatibility:
+The v3 archive is still required as the historical-evidence and input-identity
+baseline. Its hash is checked before reads. New packages export the committed
+source with the new root layout and unchanged approved input bytes.
