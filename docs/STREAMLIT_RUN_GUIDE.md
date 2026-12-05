@@ -29,10 +29,11 @@ python3.13 -m venv .venv
 ```
 
 On Windows, replace the last two `.venv/bin/python` commands with
-`.venv\Scripts\python.exe`. Open the local URL printed by Streamlit, press
-**Run offline demo**, then select each development case. The page shows stage
-statuses, the review reason and the complete validated state under A1–A4
-details. Changing the selection keeps the results in the browser session.
+`.venv\Scripts\python.exe`. Open the local URL printed by Streamlit. The landing page explains the three
+demo routes. Press **Run the three-case demo**, choose a recall, and follow
+the A1–A4 stage cards. Tabs show validated recall evidence, inventory
+comparison, review plan and audit. The page explains human-review stops and
+warns that no-match is not a stock safety determination.
 Running again clears old results before starting; an error is shown instead
 of a stale result.
 
