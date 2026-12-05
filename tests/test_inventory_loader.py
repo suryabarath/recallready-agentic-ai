@@ -7,7 +7,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from inventory_loader import (
+from recallready.inventory_loader import (
     DEFAULT_INVENTORY_JSON,
     INVENTORY_COLUMNS,
     InventoryLoadError,

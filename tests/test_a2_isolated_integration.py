@@ -6,14 +6,14 @@ import sqlite3
 
 import pytest
 
-from a1_run import run_a1_with_trace
-from a2_agent import A2RunEnvelope, run_a2
-from case_state import CaseState
-from coordinator import A1Coordinator
-from interpreter import Budget
-from inventory_loader import InventoryLoadError, build_inventory_store
-from inventory_store import InventoryStore, InventoryStoreError
-from source import DEVELOPMENT_RECORDS, GROUP_A, GROUP_C
+from recallready.a1_run import run_a1_with_trace
+from recallready.a2_agent import A2RunEnvelope, run_a2
+from recallready.case_state import CaseState
+from recallready.coordinator import A1Coordinator
+from recallready.interpreter import Budget
+from recallready.inventory_loader import InventoryLoadError, build_inventory_store
+from recallready.inventory_store import InventoryStore, InventoryStoreError
+from recallready.source import DEVELOPMENT_RECORDS, GROUP_A, GROUP_C
 from test_a1_service import fixture_output, points_for, retriever_for, store
 from test_coordinator import request_for
 from test_interpreter import client_for
@@ -238,7 +238,7 @@ def test_invalid_a2_return_becomes_safe_unresolved_case(store, tmp_path, monkeyp
     altered = valid.a2.model_dump()
     altered["findings"][0]["a1_evidence_ids"] = ["EV-INVENTED"]
     invalid_provenance = A2RunEnvelope.model_validate(altered)
-    monkeypatch.setattr("coordinator.run_a2", lambda *args, **kwargs: invalid_provenance)
+    monkeypatch.setattr("recallready.coordinator.run_a2", lambda *args, **kwargs: invalid_provenance)
     result = graph_run(store, tmp_path, FailureStore(store.snapshot_id, "unexpected_error"))
     assert result.status == "unresolved" and result.a2 is None
     assert result.errors[0].code == "inventory_match_failed"

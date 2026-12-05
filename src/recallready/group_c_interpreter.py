@@ -8,12 +8,12 @@ from typing import Literal
 from openai import OpenAI, OpenAIError
 from pydantic import ValidationError
 
-from group_c_contract import RelationPart, validate_group_c_result
-from interpreter import Budget, InterpretationError, ProposedIdentifier
-from models import StrictModel
-from source import FIELDS, GROUP_C, Source, SourceError
-from validation import ContractError
-from a1_trace import request_started, response_received
+from recallready.group_c_contract import RelationPart, validate_group_c_result
+from recallready.interpreter import Budget, InterpretationError, ProposedIdentifier
+from recallready.models import StrictModel
+from recallready.source import FIELDS, GROUP_C, Source, SourceError
+from recallready.validation import ContractError
+from recallready.a1_trace import request_started, response_received
 
 
 class GroupCProposal(StrictModel):

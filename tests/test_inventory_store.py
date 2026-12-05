@@ -5,8 +5,8 @@ import sqlite3
 import tempfile
 import unittest
 
-from inventory_loader import DEFAULT_INVENTORY_JSON, build_inventory_store
-from inventory_store import (
+from recallready.inventory_loader import DEFAULT_INVENTORY_JSON, build_inventory_store
+from recallready.inventory_store import (
     InventorySchemaError,
     InventoryStore,
     InventoryStoreError,

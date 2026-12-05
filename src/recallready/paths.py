@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DEVELOPMENT_PACKAGE = PROJECT_ROOT / "runtime" / "a2_development_18_v1"
 DEFAULT_FDA_ARCHIVE = (
     PROJECT_ROOT.parent / "project_reference" / "RecallReady_Agent1_FDA_18_Starter.zip"

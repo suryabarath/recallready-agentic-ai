@@ -7,8 +7,8 @@ from pathlib import Path
 from uuid import UUID
 from zipfile import ZipFile
 
-from fda_store import FDAStore
-from source import DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, FIELDS
+from recallready.fda_store import FDAStore
+from recallready.source import DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, FIELDS
 
 
 _PREFIX = "RecallReady_Agent1_FDA_18_Starter/"

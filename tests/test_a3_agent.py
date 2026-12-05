@@ -5,7 +5,7 @@ from copy import deepcopy
 import pytest
 from pydantic import ValidationError
 
-from a3_agent import A3RunEnvelope, SuggestedAction, plan_response, validate_plan_against_a2
+from recallready.a3_agent import A3RunEnvelope, SuggestedAction, plan_response, validate_plan_against_a2
 
 
 CONTEXT = dict(

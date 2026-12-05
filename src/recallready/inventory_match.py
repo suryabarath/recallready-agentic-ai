@@ -7,13 +7,13 @@ Preserves exact SQLite strings in findings while keeping normalized forms in dia
 import re
 from typing import Literal
 
-from inventory_store import (
+from recallready.inventory_store import (
     InventoryRow,
     _normalize_upc_digits,
     _parse_package_value_unit,
     deterministic_product_name_matches,
 )
-from models import Nonblank, StrictModel
+from recallready.models import Nonblank, StrictModel
 from pydantic import Field
 
 

@@ -7,10 +7,10 @@ import httpx
 import pytest
 
 from cross_platform import assert_private_file_mode_on_posix
-from demo.offline_fixtures import group_c_proposal as proposal, client_for
-from group_c_interpreter import interpret_group_c
-from interpreter import Budget, InterpretationError
-from source import GROUP_C, Source
+from recallready.demo.offline_fixtures import group_c_proposal as proposal, client_for
+from recallready.group_c_interpreter import interpret_group_c
+from recallready.interpreter import Budget, InterpretationError
+from recallready.source import GROUP_C, Source
 
 
 

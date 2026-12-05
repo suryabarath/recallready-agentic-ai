@@ -6,8 +6,8 @@ from zipfile import ZipFile
 
 import pytest
 
-from citations import CitationError, validate_citation, validate_literal_identifier
-from source import DEFAULT_ARCHIVE, Evidence, FIELDS, GROUP_C, Source, SourceError
+from recallready.citations import CitationError, validate_citation, validate_literal_identifier
+from recallready.source import DEFAULT_ARCHIVE, Evidence, FIELDS, GROUP_C, Source, SourceError
 
 
 EVENTS = dict(zip(GROUP_C, ("99841", "99611", "99853", "57449", "87836", "77557")))

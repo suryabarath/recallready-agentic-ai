@@ -9,8 +9,8 @@ import os
 from pathlib import Path
 import re
 
-from inventory_loader import _validate_record_shape
-from source import DEVELOPMENT_RECORDS, Source
+from recallready.inventory_loader import _validate_record_shape
+from recallready.source import DEVELOPMENT_RECORDS, Source
 
 
 INVENTORY = "inventory_development.json"

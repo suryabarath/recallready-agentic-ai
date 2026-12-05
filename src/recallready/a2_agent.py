@@ -8,9 +8,9 @@ InventoryFinding results without recommending recall actions or dispositions.
 
 from typing import Annotated, Literal, Self
 
-from a1_run import A1RunEnvelope
-from group_c_contract import GroupCResult
-from inventory_match import (
+from recallready.a1_run import A1RunEnvelope
+from recallready.group_c_contract import GroupCResult
+from recallready.inventory_match import (
     AttributeMatchStatus,
     InventoryMatch,
     MatchLevel,
@@ -19,13 +19,13 @@ from inventory_match import (
     extract_explicit_brand_from_text,
     extract_package_sizes_from_text,
 )
-from inventory_store import (
+from recallready.inventory_store import (
     InventoryRow,
     InventorySchemaError,
     InventoryStore,
     InventoryStoreError,
 )
-from models import A1Result, EvidenceIDs, Nonblank, StrictModel
+from recallready.models import A1Result, EvidenceIDs, Nonblank, StrictModel
 from pydantic import Field, model_validator
 
 

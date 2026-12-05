@@ -4,11 +4,11 @@ import json
 
 import pytest
 
-from case_state import CaseState
-from coordinator import A1Coordinator
-from interpreter import Budget
-from inventory_store import InventoryStore
-from source import GROUP_A, GROUP_C
+from recallready.case_state import CaseState
+from recallready.coordinator import A1Coordinator
+from recallready.interpreter import Budget
+from recallready.inventory_store import InventoryStore
+from recallready.source import GROUP_A, GROUP_C
 from test_a1_service import fixture_output, points_for, retriever_for, store
 from test_a2_isolated_integration import make_inventory
 from test_coordinator import request_for
@@ -43,14 +43,14 @@ def test_resolved_a2_produces_review_only_plan(store, tmp_path, row, code):
 def test_upstream_review_blocks_planning(store, tmp_path, monkeypatch, recall, row):
     def forbidden(*args):
         pytest.fail("A3 must not run before upstream review")
-    monkeypatch.setattr("coordinator.plan_response", forbidden)
+    monkeypatch.setattr("recallready.coordinator.plan_response", forbidden)
     state = run_graph(store, tmp_path, recall, **row)
     assert state.status == "human_review" and state.a3 is None
 
 
 @pytest.mark.parametrize("failure", ["exception", "citation", "context", "reason"])
 def test_invalid_planner_output_stops_safely(store, tmp_path, monkeypatch, failure):
-    from a3_agent import plan_response
+    from recallready.a3_agent import plan_response
     def broken(a2):
         if failure == "exception":
             raise RuntimeError("private diagnostic")
@@ -60,7 +60,7 @@ def test_invalid_planner_output_stops_safely(store, tmp_path, monkeypatch, failu
         action = plan.suggested_actions[0]
         change = {"evidence_ids": ["invented"]} if failure == "citation" else {"reason": "safe to sell"}
         return plan.model_copy(update={"suggested_actions": [action.model_copy(update=change)]})
-    monkeypatch.setattr("coordinator.plan_response", broken)
+    monkeypatch.setattr("recallready.coordinator.plan_response", broken)
     state = run_graph(store, tmp_path)
     assert state.status == "unresolved" and state.a3 is None
     assert state.errors[0].code == "response_plan_failed"

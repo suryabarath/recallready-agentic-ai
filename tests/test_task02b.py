@@ -9,9 +9,9 @@ from zipfile import ZipFile
 import pytest
 from pydantic import ValidationError
 
-from models import A1Result
-from source import DEFAULT_ARCHIVE, FIELDS, GROUP_A, Source, SourceError
-from validation import ContractError, HumanLotApproval, validate_result
+from recallready.models import A1Result
+from recallready.source import DEFAULT_ARCHIVE, FIELDS, GROUP_A, Source, SourceError
+from recallready.validation import ContractError, HumanLotApproval, validate_result
 
 
 ROOT = Path(__file__).resolve().parents[1]

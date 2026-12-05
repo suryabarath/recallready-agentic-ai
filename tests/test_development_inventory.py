@@ -8,9 +8,9 @@ import json
 
 import pytest
 
-from development_inventory import (CASES, CATALOG_COLUMNS, INVENTORY, MANIFEST,
+from recallready.development_inventory import (CASES, CATALOG_COLUMNS, INVENTORY, MANIFEST,
                                    load_development_package, prepare_development_inventory)
-from source import DEVELOPMENT_RECORDS, Source
+from recallready.source import DEVELOPMENT_RECORDS, Source
 from test_inventory_match import _make_row
 from cross_platform import assert_private_file_mode_on_posix
 

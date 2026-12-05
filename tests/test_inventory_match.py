@@ -2,11 +2,11 @@
 
 import unittest
 
-from inventory_match import (
+from recallready.inventory_match import (
     RecallInventoryScope,
     compare_recall_to_inventory,
 )
-from inventory_store import InventoryRow
+from recallready.inventory_store import InventoryRow
 
 
 def _make_row(**overrides) -> InventoryRow:

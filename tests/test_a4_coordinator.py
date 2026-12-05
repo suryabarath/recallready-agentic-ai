@@ -4,11 +4,11 @@ import json
 
 import pytest
 
-from case_state import CaseState
-from coordinator import A1Coordinator
-from interpreter import Budget
-from inventory_store import InventoryStore
-from source import GROUP_A, GROUP_C
+from recallready.case_state import CaseState
+from recallready.coordinator import A1Coordinator
+from recallready.interpreter import Budget
+from recallready.inventory_store import InventoryStore
+from recallready.source import GROUP_A, GROUP_C
 from test_a1_service import fixture_output, points_for, retriever_for, store
 from test_a2_isolated_integration import make_inventory
 from test_coordinator import request_for
@@ -49,7 +49,7 @@ def test_deterministic_a4_preserves_review_on_match_and_no_match(store, tmp_path
 def test_upstream_review_never_reaches_critic(store, tmp_path, monkeypatch, recall, row):
     def forbidden(*args, **kwargs):
         pytest.fail("A4 must not bypass upstream review")
-    monkeypatch.setattr("coordinator.run_a4", forbidden)
+    monkeypatch.setattr("recallready.coordinator.run_a4", forbidden)
     state, seen = execute(store, tmp_path, recall=recall, **row)
     assert state.status == "human_review" and state.a4 is None and len(seen) == 1
 
@@ -86,7 +86,7 @@ def test_semantic_failure_stops_unresolved_without_replay(store, tmp_path):
 def test_unexpected_critic_failure_is_typed(store, tmp_path, monkeypatch):
     def fail(*args, **kwargs):
         raise RuntimeError("private diagnostic")
-    monkeypatch.setattr("coordinator.run_a4", fail)
+    monkeypatch.setattr("recallready.coordinator.run_a4", fail)
     state, seen = execute(store, tmp_path)
     assert state.status == "unresolved" and state.errors[0].code == "critic_internal_failure"
     assert "private diagnostic" not in state.model_dump_json() and len(seen) == 1
@@ -120,14 +120,14 @@ def test_shared_state_binds_critic_provenance_to_upstream_context(store, tmp_pat
 
 
 def test_replan_failure_keeps_first_audit_and_records_attempt(store, tmp_path, monkeypatch):
-    from a3_agent import plan_response
+    from recallready.a3_agent import plan_response
     calls = []
     def fail_on_replay(a2):
         calls.append(a2)
         if len(calls) == 2:
             raise RuntimeError("private replay diagnostic")
         return plan_response(a2)
-    monkeypatch.setattr("coordinator.plan_response", fail_on_replay)
+    monkeypatch.setattr("recallready.coordinator.plan_response", fail_on_replay)
     state, seen = execute(store, tmp_path,
                           critic_outputs=[(json.dumps(critique()), "completed")], enable_llm=True)
     assert state.status == "unresolved" and state.revision_count == 1

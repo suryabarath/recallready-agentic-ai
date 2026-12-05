@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 import sqlite3
 
-from paths import DEFAULT_FULL_INVENTORY
+from recallready.paths import DEFAULT_FULL_INVENTORY
 
 
 

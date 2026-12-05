@@ -1,8 +1,8 @@
 """Embedding preparation never generates vectors or touches Qdrant."""
 
-from embedding_inputs import load_embedding_inputs
-from fda_store import FDAStore, build_fda_store
-from source import DEVELOPMENT_RECORDS, FIELDS
+from recallready.embedding_inputs import load_embedding_inputs
+from recallready.fda_store import FDAStore, build_fda_store
+from recallready.source import DEVELOPMENT_RECORDS, FIELDS
 
 
 def test_all_staging_inputs_bind_to_exact_sqlite_source(tmp_path):

@@ -9,11 +9,11 @@ from urllib.response import addinfourl
 
 import pytest
 
-from fda_store import FDAStore, build_fda_store
-from qdrant_a1 import (COLLECTION, FILTER_FIELDS, MODEL, QdrantA1, QdrantA1Error,
+from recallready.fda_store import FDAStore, build_fda_store
+from recallready.qdrant_a1 import (COLLECTION, FILTER_FIELDS, MODEL, QdrantA1, QdrantA1Error,
                        cloud_point, collection_config)
-from embedding_inputs import load_embedding_inputs
-from source import DEVELOPMENT_RECORDS
+from recallready.embedding_inputs import load_embedding_inputs
+from recallready.source import DEVELOPMENT_RECORDS
 
 
 def test_https_transport_uses_certifi_trust_store(tmp_path, monkeypatch):
@@ -40,7 +40,7 @@ def test_https_transport_uses_certifi_trust_store(tmp_path, monkeypatch):
         seen["context"] = https_handler._context
         return Opener()
 
-    monkeypatch.setattr("qdrant_a1.build_opener", fake_build_opener)
+    monkeypatch.setattr("recallready.qdrant_a1.build_opener", fake_build_opener)
     with FDAStore(path) as store:
         client = QdrantA1("https://example.qdrant.io", "offline-test-key", store)
         assert client._request("GET", "/collections/example/exists", None) == {
@@ -81,7 +81,7 @@ def test_redirects_never_forward_credentials(store, monkeypatch, code, method, d
             return response
 
     # Exercise the real opener and redirect machinery; only the network is simulated.
-    monkeypatch.setattr("qdrant_a1.HTTPSHandler", lambda **kwargs: RedirectingHTTPS())
+    monkeypatch.setattr("recallready.qdrant_a1.HTTPSHandler", lambda **kwargs: RedirectingHTTPS())
     client = QdrantA1("https://example.qdrant.io", "dummy-key", store)
     with pytest.raises(QdrantA1Error, match="request failed"):
         client._request(method, "/collections", {} if method != "GET" else None)

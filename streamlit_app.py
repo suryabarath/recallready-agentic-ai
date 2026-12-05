@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 import streamlit as st
 from langsmith import tracing_context
 
-from demo.runner import create_demo
-from paths import DEFAULT_DEVELOPMENT_PACKAGE
+from recallready.demo.runner import create_demo
+from recallready.paths import DEFAULT_DEVELOPMENT_PACKAGE
 
 DEFAULT_PACKAGE = DEFAULT_DEVELOPMENT_PACKAGE
 STAGES = (

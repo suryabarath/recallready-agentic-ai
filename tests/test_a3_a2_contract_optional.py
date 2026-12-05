@@ -1,10 +1,10 @@
 """Optional real Agent 2 contract compatibility test (no real datasets)."""
 
-import a2_agent as a2_module
+from recallready import a2_agent as a2_module
 
 
 def test_real_a2_pydantic_envelope_is_accepted_if_agent2_is_present():
-    from a3_agent import plan_response
+    from recallready.a3_agent import plan_response
 
     shared = dict(case_id="case-1", run_id="run-1", recall_number="H-0011-2027",
                   snapshot_id="snap-1", event_id="event-1")

@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from models import EvidenceIDs, StrictModel
+from recallready.models import EvidenceIDs, StrictModel
 
 
 RequestState = Literal["not_sent", "outcome_unknown", "response_received"]

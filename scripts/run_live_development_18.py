@@ -22,20 +22,20 @@ sys.path.insert(0, str(ROOT))
 
 from openai import OpenAI
 
-from a2_agent import run_a2
-from a1_diagnostics import capture_validation_failures
-from a3_agent import validate_plan_against_a2
-from case_state import CaseState
-from coordinator import A1Coordinator
-from development_inventory import load_development_package
-from fda_store import FDAStore
-from group_c_contract import GroupCResult, validate_group_c_result
-from interpreter import Budget
-from inventory_loader import build_inventory_store
-from inventory_store import InventoryStore
-from qdrant_a1 import COLLECTION, MODEL, QdrantA1
-from source import DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, FIELDS, GROUP_A, GROUP_B, Source
-from validation import validate_result
+from recallready.a2_agent import run_a2
+from recallready.a1_diagnostics import capture_validation_failures
+from recallready.a3_agent import validate_plan_against_a2
+from recallready.case_state import CaseState
+from recallready.coordinator import A1Coordinator
+from recallready.development_inventory import load_development_package
+from recallready.fda_store import FDAStore
+from recallready.group_c_contract import GroupCResult, validate_group_c_result
+from recallready.interpreter import Budget
+from recallready.inventory_loader import build_inventory_store
+from recallready.inventory_store import InventoryStore
+from recallready.qdrant_a1 import COLLECTION, MODEL, QdrantA1
+from recallready.source import DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, FIELDS, GROUP_A, GROUP_B, Source
+from recallready.validation import validate_result
 
 LEDGER = ROOT / "runtime/a1_usage.sqlite"
 PACKAGE = ROOT / "runtime/a2_development_18_v1"
@@ -217,7 +217,7 @@ def main():
         write_private(args.output / "run_live_development_18.py", Path(__file__).read_text())
         (args.output / "application_sources").mkdir(mode=0o700)
         for name in ("a1_diagnostics.py", "interpreter.py", "validation.py"):
-            write_private(args.output / "application_sources" / name, (ROOT / name).read_text())
+            write_private(args.output / "application_sources" / name, (ROOT / "src" / "recallready" / name).read_text())
         started = datetime.now(timezone.utc).isoformat()
         clock = time.perf_counter()
         batch_id = "live18-" + str(uuid4())

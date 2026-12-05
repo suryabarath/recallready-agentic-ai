@@ -11,7 +11,7 @@ from pathlib import Path
 from uuid import UUID
 from zipfile import ZipFile
 
-from paths import DEFAULT_FDA_ARCHIVE
+from recallready.paths import DEFAULT_FDA_ARCHIVE
 
 
 GROUP_A = (

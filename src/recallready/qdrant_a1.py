@@ -10,8 +10,8 @@ from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_ope
 
 import certifi
 
-from embedding_inputs import EmbeddingInput, load_embedding_inputs
-from fda_store import FDAStore, StoreError
+from recallready.embedding_inputs import EmbeddingInput, load_embedding_inputs
+from recallready.fda_store import FDAStore, StoreError
 
 
 COLLECTION = "recallready_fda_food_a1_v1"
