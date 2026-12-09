@@ -1,6 +1,6 @@
 # RecallReady structured evaluator: start here
 
-This RC7 candidate reorganizes the RC6 implementation into src/recallready/.
+This candidate contains the structured RecallReady application in src/recallready/.
 Use Python 3.13.x with pip/venv and a writable folder. First installation
 requires package-download access; the offline demonstration requires no API keys.
 

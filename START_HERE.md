@@ -1,6 +1,7 @@
 # RecallReady structured evaluator: start here
 
-This RC7 candidate reorganizes the RC6 implementation into src/recallready/.
+This guide describes the structured RC7 evaluator. In a release ZIP, the
+release builder replaces this guide with one naming that exact archive and commit.
 Use Python 3.13.x with pip/venv and a writable folder. First installation
 requires package-download access; the offline demonstration requires no API keys.
 
@@ -20,9 +21,10 @@ extracted recallready folder:
     python3.13 --version
     python3.13 run_demo.py --verify
 
-Before extraction, compare the ZIP SHA-256 with its adjacent .sha256 file:
-Windows: Get-FileHash .\RecallReady_Evaluator_RC7_2026-12-05.zip -Algorithm SHA256
-macOS: shasum -a 256 RecallReady_Evaluator_RC7_2026-12-05.zip
+Before extraction, compare the ZIP SHA-256 with its adjacent .sha256 file.
+Replace `ARCHIVE.zip` below with the exact ZIP filename you downloaded:
+Windows: Get-FileHash .\ARCHIVE.zip -Algorithm SHA256
+macOS: shasum -a 256 ARCHIVE.zip
 
 The launcher checks supplied file hashes, creates .venv, installs the application
 and UI, checks dependencies and inputs, runs the selected offline checks, and
