@@ -1,9 +1,8 @@
 # Dataset access and placement
 
-This directory documents inputs; application code still reads the FDA ZIP from
-`../project_reference/` and the selected inventory from
-`data/development/18_v1/`. Moving inputs into `data/` will not configure
-the current application.
+Place the approved FDA ZIP in `data/source/` and the selected development
+cases, inventory and manifest in `data/development/18_v1/`. The application
+uses these paths by default when run from this checkout or evaluator package.
 
 ## Access status
 

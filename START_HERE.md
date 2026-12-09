@@ -21,8 +21,8 @@ extracted recallready folder:
     python3.13 run_demo.py --verify
 
 Before extraction, compare the ZIP SHA-256 with its adjacent .sha256 file:
-Windows: Get-FileHash .\RecallReady_Evaluator_RC7.zip -Algorithm SHA256
-macOS: shasum -a 256 RecallReady_Evaluator_RC7.zip
+Windows: Get-FileHash .\RecallReady_Evaluator_RC7_2026-12-05.zip -Algorithm SHA256
+macOS: shasum -a 256 RecallReady_Evaluator_RC7_2026-12-05.zip
 
 The launcher checks supplied file hashes, creates .venv, installs the application
 and UI, checks dependencies and inputs, runs the selected offline checks, and
