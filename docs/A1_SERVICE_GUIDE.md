@@ -1,8 +1,13 @@
 # Standalone Agent 1 request flow
 
+Historical standalone A1 guide from November 2026. The integrated application
+and current offline commands are documented in the root README.md and
+docs/MODULE_MAP.md. The import example below uses the current package layout;
+executing it makes live provider requests.
+
 ## Scope and status
 
-`a1_service.run_a1` connects exact SQLite lookup, filtered Qdrant retrieval,
+`recallready.agent1.service.run_a1` connects exact SQLite lookup, filtered Qdrant retrieval,
 the existing bounded interpreter, and final citation/source validation.
 It supports the 18 development recalls. The complete flow is verified offline
 using simulated network responses. A subsequent first live combined pilot
@@ -15,8 +20,8 @@ independent accuracy or combined live coverage for all 18 records.
 
 Groups A/B return the existing `A1Result` (`0.1-proposed`). Group C returns the
 approved separate `GroupCResult` envelope (`0.2-group-c-provisional`) with
-mandatory review uncertainty. Neither schema was changed. The coordinator's
-CaseState/error format and external natural-language query input remain open.
+mandatory review uncertainty. Neither schema was changed. The coordinator was
+implemented later; this standalone record does not define its current API.
 
 ## Request flow
 
@@ -53,10 +58,10 @@ import os
 from pathlib import Path
 from openai import OpenAI
 
-from a1_service import run_a1
-from fda_store import FDAStore
-from interpreter import Budget
-from qdrant_a1 import QdrantA1
+from recallready.agent1.service import run_a1
+from recallready.evidence.fda_store import FDAStore
+from recallready.agent1.interpreter import Budget
+from recallready.evidence.qdrant_a1 import QdrantA1
 
 with FDAStore(Path("runtime/fda_a1.sqlite")) as store:
     retriever = QdrantA1(os.environ["QDRANT_URL"],
@@ -78,7 +83,7 @@ structural repair may make one additional accounted model call; semantic
 validation failures stop. Failed requests may retain their reservations.
 
 For an approved ambiguous Group A/B lot, load only that case's review using
-`reviews.load_reviews` and explicitly pass `approved_lots`. Reviews never
+`recallready.agent1.reviews.load_reviews` and explicitly pass `approved_lots`. Reviews never
 enter the model prompt. They are not auto-loaded, and Group C rejects this
 Group A/B lot-approval argument rather than silently ignoring it.
 
@@ -86,10 +91,10 @@ Group A/B lot-approval argument rather than silently ignoring it.
 
 ```bash
 .venv/bin/python -m pytest tests/test_a1_service.py -q
-.venv/bin/python -m pytest -q
+.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_a1_run.py tests/test_a1_service.py
 ```
 
-Implementation verification: 45 service tests passed; 880 full-suite tests
+Historical implementation verification: 45 service tests passed; 880 tests
 passed. These use the real SQLite/source resolvers, Qdrant validation code,
 OpenAI SDK request construction, interpreters, and final validators. Only
 network responses are simulated. Fixtures are development examples, not
@@ -102,8 +107,8 @@ The coordinator wrapper adds 41 tests; a subsequent controlled Group C live
 regression verified the reliability and envelope changes. See
 `A1_RUN_ENVELOPE_GUIDE.md` for exact results and limits.
 
-Next: map the implemented `run_a1_with_trace` envelope into the actual
-coordinator. See `A1_RUN_ENVELOPE_GUIDE.md`. The first live pilot verified
-connectivity after the redirect fix. Independent relevance/accuracy evaluation,
-LangGraph/CaseState integration, A2 inventory work, and deployment remain outside
-this completed offline integration stage.
+The standalone-stage plan was to map `run_a1_with_trace` into a coordinator.
+That integration now exists; see docs/MODULE_MAP.md and the root README.md.
+The first live pilot verified connectivity after the redirect fix. Independent
+relevance/accuracy evaluation and deployment were not established by these
+historical pilot results.

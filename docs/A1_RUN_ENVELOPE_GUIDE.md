@@ -1,10 +1,14 @@
 # Coordinator-facing A1 run envelope
 
+Historical A1 boundary record from November 2026. The integrated coordinator
+now lives in src/recallready/coordinator/; use the root README.md and
+docs/MODULE_MAP.md for the current layout and test selections.
+
 Member 1 approved proceeding with the result/error/trace proposal. The
-implementation is `a1_run.run_a1_with_trace`. The existing `run_a1` function
-and inner A1/Group C schemas remain compatible. No coordinator or LangGraph
-implementation was found in this workspace, so this delivers the A1 boundary
-and its tests, not a fabricated shared CaseState or completed graph integration.
+implementation is `recallready.agent1.run.run_a1_with_trace`. The existing
+`run_a1` function and inner A1/Group C schemas remain compatible. At the time
+of this A1-only record, no coordinator implementation was available in that
+workspace. The later integration is outside this record's test results.
 
 ## Call and result
 
@@ -13,7 +17,7 @@ Using the same store, retriever, client and budget construction as
 
 ```python
 from uuid import uuid4
-from a1_run import run_a1_with_trace
+from recallready.agent1.run import run_a1_with_trace
 
 envelope = run_a1_with_trace(
     store, retriever, client, budget,
@@ -90,10 +94,10 @@ callers must generate unique IDs and must not automatically repeat a run.
 
 ```bash
 .venv/bin/python -m pytest tests/test_a1_run.py -q
-.venv/bin/python -m pytest -q
+.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_a1_run.py tests/test_a1_service.py
 ```
 
-41 new wrapper tests cover all 18 development recalls, outcome invariants,
+At this stage, 41 new wrapper tests covered all 18 development recalls, outcome invariants,
 JSON parsing, malformed output/repair, source validation failures, timeout,
 missing usage, reservation/settlement failure, interrupted dispatch, concurrent
 run isolation, persistent run links, and exclusion of source text/secrets from
@@ -127,7 +131,7 @@ and point IDs, checked both relations and review uncertainty, compared its
 run link and usage with ledger call 29, and checked `0600` permissions. All
 checks passed. The artifact is ignored by Git and must be shared separately.
 
-This is one live envelope regression, not an independent accuracy or relevance
-evaluation. Earlier A/B/C pilots remain separate historical results. The next
-integration dependency is the actual coordinator implementation and its
-CaseState mapping, including unresolved and human-review routing.
+This is one historical live envelope regression, not an independent accuracy
+or relevance evaluation. Earlier A/B/C pilots remain separate historical
+results. The coordinator and CaseState mapping were implemented later; their
+current behavior must be assessed with the integrated tests and run guide.

@@ -95,7 +95,7 @@ checksums. Keep credentials, raw diagnostic proposals, private ledgers and
 unrelated datasets outside the evaluator input package.
 
 A receiving teammate should download the approved files, place them as above,
-validate them with the README command, run the two test selections, and
+validate them with the README commands, run all three selected test groups, and
 inspect the three-route demo. Record the code revision, OS/Python version
 and results. Successful local provisioning does not establish that a shared
 download link has working permissions.

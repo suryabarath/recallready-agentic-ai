@@ -1,4 +1,7 @@
 RecallReady package layout migration
+Historical migration record. For current setup and release status, use README.md
+and docs/EVALUATOR_RUN_GUIDE.md. Later Windows and live runs do not change the
+stage-specific statements below.
 Baseline: cb57f0b954a9b556d5e42a6f408daf0a1d931cd7
 Recovery tag: rc6-verified-pre-refactor-2026-12-05
 Branch: refactor/package-layout

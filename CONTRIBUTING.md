@@ -9,7 +9,8 @@ Use `refactor/<task>`, `feature/<task>`, `fix/<task>` and `docs/<task>`
 for shared work. Keep historical branch names until their work is merged.
 
 Keep unrelated agent work in separate pull requests. Coordinate changes to
-`case_state.py` and `coordinator.py` with the integration owner. Preserve the
+`src/recallready/coordinator/case_state.py` and
+`src/recallready/coordinator/workflow.py` with the integration owner. Preserve the
 approved inner A1 contracts and source text. Attribute reused teammate code
 and describe any new or changed matching policy in the PR.
 
@@ -21,10 +22,12 @@ only after verifying their work is merged; retain agreed recovery tags.
 
 ## Offline verification
 
-Install the project with `python -m pip install -e .` in a local virtual environment.
-The `pyproject.toml` metadata reads the pinned dependencies from `requirements.txt`. Keep the original
-FDA starter ZIP at `../project_reference/RecallReady_Agent1_FDA_18_Starter.zip`.
-Run from the repository root:
+Use Python 3.13 in a local virtual environment and install the project with
+`python -m pip install -e '.[ui]'`. The `ui` extra supplies Streamlit, which the
+selected tests import. The `pyproject.toml` metadata reads the pinned base
+dependencies from `requirements.txt`. Place the original FDA starter ZIP at
+`data/source/RecallReady_Agent1_FDA_18_Starter.zip`; see [dataset placement](data/README.md)
+for the remaining approved inputs. Run from the repository root on macOS:
 
 ```bash
 .venv/bin/python -B -m pytest -q -p no:cacheprovider \
@@ -35,6 +38,7 @@ Run from the repository root:
 .venv/bin/python -m pip check
 ```
 
+On Windows, use `.\.venv\Scripts\python.exe` instead of `.venv/bin/python`.
 This selection includes exact FDA source validation and generated synthetic
 inventory integration tests. The four excluded modules currently contain
 21 tests that need the frozen inventory file. They remain part of the project;
@@ -55,4 +59,6 @@ Deletion and force pushes are blocked, with no bypass actors.
 
 The FDA fixture is provisioned as a repository Actions secret. Actual hosted
 results appear in the PR checks and Actions page; local results alone do not
-establish CI success. See [CI setup](docs/CI_SETUP_2026-11-22.md).
+establish CI success. The [workflow](.github/workflows/offline-tests.yml) is the
+current CI definition; the [2026-11-22 setup record](docs/CI_SETUP_2026-11-22.md)
+documents the original rollout.

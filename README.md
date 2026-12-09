@@ -6,10 +6,11 @@ four bounded agents and a coordinator. Every outcome requires human review.
 
 ## Current code layout
 
-This branch migrates RC6 (cb57f0b) into src/recallready/ without changing recall
-policies, literal identifiers, schemas or correction limits. RC6 recovery tag:
-rc6-verified-pre-refactor-2026-12-05. The original RC6 backup remains separate.
-The new evaluator package is RC7 and requires its own exact-ZIP verification.
+The application lives in src/recallready/. The RC6-to-RC7 layout migration
+preserved recall policies, literal identifiers, schemas and correction limits.
+RC6 recovery tag: rc6-verified-pre-refactor-2026-12-05. The original RC6 backup
+remains separate. Verify each evaluator ZIP by its own checksum and run results;
+historical runs do not certify a newly built archive.
 
     run_demo.py                  Standard-library evaluator launcher
     streamlit_app.py             Thin offline UI launcher
@@ -67,7 +68,9 @@ Windows:
     .\.venv\Scripts\python.exe -m pip install -e ".[ui]"
     .\.venv\Scripts\python.exe -m pip check
 
-Use the environment's Python for subsequent commands. From the project root:
+Use the environment's Python for subsequent commands. From the project root,
+replace `python` below with `.venv/bin/python` on macOS or
+`.\.venv\Scripts\python.exe` on Windows:
 
     python -B -m pytest -q -p no:cacheprovider --ignore=tests/test_inventory_loader.py --ignore=tests/test_inventory_store.py --ignore=tests/test_a2_agent.py --ignore=tests/test_a2_review_fixes.py
     python -B -m pytest -q -p no:cacheprovider tests/a2_development_inventory_checks.py tests/a2_development_demo_checks.py tests/streamlit_offline_integration_checks.py
@@ -118,6 +121,7 @@ Independent held-out accuracy, stock actions and durable approval/resumption
 are outside this migration. The final 5–10 page PDF, matching slides and
 working dataset download link are separate submission deliverables.
 
-Read docs/MODULE_MAP.md, docs/MODULE_RELOCATION_MAP.txt,
-docs/EVALUATOR_RUN_GUIDE.md and docs/PACKAGE_LAYOUT_REFACTOR.txt.
-Dated documents retain historical paths, counts and decisions.
+Read docs/MODULE_MAP.md, docs/MODULE_RELOCATION_MAP.txt and
+docs/EVALUATOR_RUN_GUIDE.md for current guidance. The
+docs/PACKAGE_LAYOUT_REFACTOR.txt record and dated documents preserve historical
+paths, counts and decisions.
