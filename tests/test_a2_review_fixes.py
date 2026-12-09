@@ -5,13 +5,13 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from a1_run import A1RunEnvelope
-from a2_agent import _extract_a1_scope, run_a2
-from group_c_contract import GroupCResult, RelationPart, SourceRelation
-from inventory_loader import DEFAULT_INVENTORY_JSON, build_inventory_store
-from inventory_match import RecallInventoryScope, compare_recall_to_inventory
-from inventory_store import InventoryRow, InventoryStore
-from models import Identifier
+from recallready.agent1.run import A1RunEnvelope
+from recallready.agent2.agent import _extract_a1_scope, run_a2
+from recallready.agent1.group_c_contract import GroupCResult, RelationPart, SourceRelation
+from recallready.agent2.inventory_loader import DEFAULT_INVENTORY_JSON, build_inventory_store
+from recallready.agent2.inventory_match import RecallInventoryScope, compare_recall_to_inventory
+from recallready.agent2.inventory_store import InventoryRow, InventoryStore
+from recallready.contracts.models import Identifier
 from test_a2_agent import _make_a1_envelope, _make_trace
 
 
@@ -75,11 +75,11 @@ class TestReviewFixes(unittest.TestCase):
 
     def test_inventory_modules_import_no_llm_or_vector_clients(self) -> None:
         for name in ("inventory_match.py", "inventory_store.py", "inventory_loader.py"):
-            tree = ast.parse((Path(__file__).resolve().parent.parent / name).read_text(encoding="utf-8"))
+            tree = ast.parse((Path(__file__).resolve().parent.parent / "src" / "recallready" / "agent2" / name).read_text(encoding="utf-8"))
             mods = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
             mods |= {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
             for mod in mods:
-                self.assertFalse(mod.startswith(("openai", "qdrant", "a1_", "source")), (name, mod))
+                self.assertFalse(mod.startswith(("openai", "qdrant", "a1_", "source", "recallready.agent1", "recallready.evidence")), (name, mod))
 
     def test_sql_lookup_filters_in_sqlite(self) -> None:
         with InventoryStore(self.db) as store:

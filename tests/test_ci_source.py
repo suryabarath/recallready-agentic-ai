@@ -9,7 +9,7 @@ import sys
 
 import pytest
 
-from source import DEFAULT_ARCHIVE
+from recallready.evidence.source import DEFAULT_ARCHIVE
 from cross_platform import assert_private_file_mode_on_posix
 
 

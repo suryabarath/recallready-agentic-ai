@@ -5,9 +5,9 @@ import json
 
 import pytest
 
-from a1_diagnostics import capture_validation_failures
-from interpreter import Budget, InterpretationError, interpret
-from source import GROUP_A, Source
+from recallready.agent1.diagnostics import capture_validation_failures
+from recallready.agent1.interpreter import Budget, InterpretationError, interpret
+from recallready.evidence.source import GROUP_A, Source
 from test_interpreter import client_for, proposal
 
 

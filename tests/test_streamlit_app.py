@@ -6,7 +6,7 @@ from pathlib import Path
 from langsmith import get_tracing_context
 from streamlit.testing.v1 import AppTest
 
-from demo import runner
+from recallready.demo import runner
 
 APP = Path(__file__).resolve().parents[1] / "streamlit_app.py"
 

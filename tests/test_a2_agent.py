@@ -5,13 +5,13 @@ import sqlite3
 import tempfile
 import unittest
 
-from a1_run import A1RunEnvelope, RunError
-from a1_trace import RunTrace
-from a2_agent import A2RunEnvelope, InventoryFinding, run_a2
-from group_c_contract import GroupCResult, RelationPart, SourceRelation
-from inventory_loader import DEFAULT_INVENTORY_JSON, build_inventory_store
-from inventory_store import InventoryStore
-from models import A1Result, Facts, Identifier, SourceField, SourceFields
+from recallready.agent1.run import A1RunEnvelope, RunError
+from recallready.agent1.trace import RunTrace
+from recallready.agent2.agent import A2RunEnvelope, InventoryFinding, run_a2
+from recallready.agent1.group_c_contract import GroupCResult, RelationPart, SourceRelation
+from recallready.agent2.inventory_loader import DEFAULT_INVENTORY_JSON, build_inventory_store
+from recallready.agent2.inventory_store import InventoryStore
+from recallready.contracts.models import A1Result, Facts, Identifier, SourceField, SourceFields
 from pydantic import ValidationError
 
 

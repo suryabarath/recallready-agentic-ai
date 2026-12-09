@@ -5,11 +5,11 @@ from copy import deepcopy
 import pytest
 from pydantic import ValidationError
 
-from demo.offline_fixtures import ADDITIONAL_PAIRS, GROUP_C_EXAMPLES as EXAMPLES, example
-from group_c_contract import ContractError, validate_group_c_result
-from interpreter import InterpretationError, interpret, main
-from source import FIELDS, GROUP_C, Source
-from validation import _PRODUCT_ITEM, _PRODUCT_UPC
+from recallready.demo.offline_fixtures import ADDITIONAL_PAIRS, GROUP_C_EXAMPLES as EXAMPLES, example
+from recallready.agent1.group_c_contract import ContractError, validate_group_c_result
+from recallready.agent1.interpreter import InterpretationError, interpret, main
+from recallready.evidence.source import FIELDS, GROUP_C, Source
+from recallready.agent1.validation import _PRODUCT_ITEM, _PRODUCT_UPC
 
 
 

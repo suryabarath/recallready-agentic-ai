@@ -10,14 +10,14 @@ import httpx
 from openai import OpenAI
 import pytest
 
-from demo.offline_fixtures import EVENTS, IDENTIFIERS, SNAPSHOT, context, eid, expected_result
-from citations import CitationError, validate_citation, validate_literal_identifier
-from interpreter import Budget, interpret, main
-from source import (
+from recallready.demo.offline_fixtures import EVENTS, IDENTIFIERS, SNAPSHOT, context, eid, expected_result
+from recallready.evidence.citations import CitationError, validate_citation, validate_literal_identifier
+from recallready.agent1.interpreter import Budget, interpret, main
+from recallready.evidence.source import (
     DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, Evidence, FIELDS, GROUP_B, Source,
     SourceError,
 )
-from validation import ContractError, validate_result
+from recallready.agent1.validation import ContractError, validate_result
 
 
 PREFIX = "RecallReady_Agent1_FDA_18_Starter/"

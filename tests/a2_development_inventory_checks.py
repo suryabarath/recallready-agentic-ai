@@ -11,13 +11,13 @@ from pathlib import Path
 
 import pytest
 
-from case_state import CaseState
-from coordinator import A1Coordinator
-from development_inventory import INVENTORY, load_development_package
-from interpreter import Budget
-from inventory_loader import build_inventory_store
-from inventory_store import InventoryStore
-from source import DEVELOPMENT_RECORDS, GROUP_C
+from recallready.coordinator.case_state import CaseState
+from recallready.coordinator.workflow import A1Coordinator
+from recallready.agent2.development_inventory import INVENTORY, load_development_package
+from recallready.agent1.interpreter import Budget
+from recallready.agent2.inventory_loader import build_inventory_store
+from recallready.agent2.inventory_store import InventoryStore
+from recallready.evidence.source import DEVELOPMENT_RECORDS, GROUP_C
 from test_a1_service import fixture_output, points_for, retriever_for
 from test_interpreter import client_for
 
@@ -28,7 +28,7 @@ pytest_plugins = ("test_a1_service",)
 @pytest.fixture(scope="module")
 def development():
     directory = Path(os.environ.get("RECALLREADY_A2_DEVELOPMENT_DIR",
-                                   Path(__file__).resolve().parents[1] / "runtime" / "a2_development_18_v1"))
+                                   Path(__file__).resolve().parents[1] / "data" / "development" / "18_v1"))
     return load_development_package(directory)
 
 

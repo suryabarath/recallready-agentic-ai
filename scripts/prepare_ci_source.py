@@ -34,7 +34,7 @@ def restore_archive(encoded: str, destination: Path) -> None:
 
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
-    destination = root.parent / "project_reference" / ARCHIVE_NAME
+    destination = root / "data" / "source" / ARCHIVE_NAME
     try:
         restore_archive(os.environ.get("FDA_STARTER_ZIP_BASE64", ""), destination)
     except (ValueError, OSError) as exc:

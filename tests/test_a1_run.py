@@ -9,11 +9,11 @@ import httpx
 from openai import OpenAI
 import pytest
 
-from a1_run import A1RunEnvelope, RunError, run_a1_with_trace
-from a1_trace import active_run, RunTrace
-from fda_store import FDAStore, build_fda_store
-from interpreter import Budget
-from source import DEVELOPMENT_RECORDS, GROUP_A, GROUP_C
+from recallready.agent1.run import A1RunEnvelope, RunError, run_a1_with_trace
+from recallready.agent1.trace import active_run, RunTrace
+from recallready.evidence.fda_store import FDAStore, build_fda_store
+from recallready.agent1.interpreter import Budget
+from recallready.evidence.source import DEVELOPMENT_RECORDS, GROUP_A, GROUP_C
 from test_a1_service import fixture_output, points_for, retriever_for, store
 from test_database_failures import track_connections
 from test_interpreter import client_for
@@ -137,7 +137,7 @@ def test_committed_reservation_is_not_counted_as_sent_request(store, tmp_path, m
     proposal, _ = fixture_output(store, GROUP_A[0])
     def interrupt(call_id):
         raise RuntimeError("simulated interruption before request dispatch")
-    monkeypatch.setattr("interpreter.request_started", interrupt)
+    monkeypatch.setattr("recallready.agent1.interpreter.request_started", interrupt)
     seen = []
     with client_for([(json.dumps(proposal), "completed")], seen) as client:
         with pytest.raises(RuntimeError, match="before request dispatch"):

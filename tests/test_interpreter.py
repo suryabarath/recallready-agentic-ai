@@ -8,10 +8,10 @@ import httpx
 from openai import OpenAI
 import pytest
 
-from demo.offline_fixtures import EXAMPLES, client_for
-from interpreter import Budget, InterpretationError, interpret, main
-from source import GROUP_A, Source
-from reviews import load_reviews
+from recallready.demo.offline_fixtures import EXAMPLES, client_for
+from recallready.agent1.interpreter import Budget, InterpretationError, interpret, main
+from recallready.evidence.source import GROUP_A, Source
+from recallready.agent1.reviews import load_reviews
 
 
 
@@ -200,7 +200,7 @@ def test_review_cannot_insert_codes_or_bypass_model_source_errors(tmp_path, alte
 def test_live_cli_reads_explicit_review_file_offline(tmp_path, monkeypatch, capsys):
     seen=[]; client=client_for([(json.dumps(proposal(4)), 'completed')], seen)
     monkeypatch.setenv('OPENAI_API_KEY','offline-test-key')
-    monkeypatch.setattr('interpreter.OpenAI', lambda **kwargs: client)
+    monkeypatch.setattr('recallready.agent1.interpreter.OpenAI', lambda **kwargs: client)
     assert main(['--recall', GROUP_A[4], '--allow-paid-call', '--human-review-file', str(REVIEW_PATH),
                  '--ledger', str(tmp_path/'usage.sqlite')]) == 0
     output=capsys.readouterr().out

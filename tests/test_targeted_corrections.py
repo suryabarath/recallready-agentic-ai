@@ -8,14 +8,14 @@ import sqlite3
 import httpx
 import pytest
 
-import coordinator as module
-from a1_trace import active_run
-from case_state import CaseState
-from coordinator import A1Coordinator
-from corrections import validate_a1_correction
-from interpreter import Budget, InterpretationError, interpret
-from inventory_store import InventoryStore
-from source import DEVELOPMENT_RECORDS, GROUP_A
+from recallready.coordinator import workflow as module
+from recallready.agent1.trace import active_run
+from recallready.coordinator.case_state import CaseState
+from recallready.coordinator.workflow import A1Coordinator
+from recallready.coordinator.corrections import validate_a1_correction
+from recallready.agent1.interpreter import Budget, InterpretationError, interpret
+from recallready.agent2.inventory_store import InventoryStore
+from recallready.evidence.source import DEVELOPMENT_RECORDS, GROUP_A
 from test_a1_service import fixture_output, points_for, retriever_for
 from test_a2_isolated_integration import make_inventory
 from test_coordinator import request_for
@@ -214,7 +214,7 @@ def test_a1_focus_adds_missing_supported_date_and_keeps_inventory_out_of_prompt(
 
 
 def test_a1_retrieval_failure_retains_focus_and_first_audit_without_new_model_call(store, tmp_path, monkeypatch):
-    from qdrant_a1 import QdrantA1
+    from recallready.evidence.qdrant_a1 import QdrantA1
     actual = QdrantA1.query
     queried = []
     def query(*args, **kwargs):
@@ -385,7 +385,7 @@ def test_saved_correction_state_rejects_changed_request_or_history(store, tmp_pa
 @pytest.mark.parametrize("change", ["metadata", "source_text", "unfocused", "uncertainty"])
 def test_a1_preservation_checks_protect_unfocused_facts_and_uncertainty(store, change):
     _, expected = fixture_output(store, GROUP_A[0])
-    from models import A1Result
+    from recallready.contracts.models import A1Result
     original = A1Result.model_validate(expected)
     original.facts.uncertainties = ["Keep this existing source ambiguity."]
     updated = deepcopy(original)
@@ -399,7 +399,7 @@ def test_a1_preservation_checks_protect_unfocused_facts_and_uncertainty(store, c
 
 @pytest.mark.parametrize("evidence", [("EV-OTHER-CODE_INFO",), (CODE, CODE), (), ("EV-H-0011-2027-REASON_FOR_RECALL",)])
 def test_invalid_focus_stops_before_model_request(store, tmp_path, evidence):
-    from models import A1Result
+    from recallready.contracts.models import A1Result
     _, expected = fixture_output(store, GROUP_A[0])
     seen = []
     with client_for([], seen) as client, pytest.raises(InterpretationError):

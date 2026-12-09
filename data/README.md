@@ -1,9 +1,8 @@
 # Dataset access and placement
 
-This directory documents inputs; application code still reads the FDA ZIP from
-`../project_reference/` and the selected inventory from
-`runtime/a2_development_18_v1/`. Moving inputs into `data/` will not configure
-the current application.
+Place the approved FDA ZIP in `data/source/` and the selected development
+cases, inventory and manifest in `data/development/18_v1/`. The application
+uses these paths by default when run from this checkout or evaluator package.
 
 ## Access status
 
@@ -20,10 +19,10 @@ to reproduce source-backed tests.
 
 | Input | Destination relative to repository root | Purpose |
 |---|---|---|
-| `RecallReady_Agent1_FDA_18_Starter.zip` | `../project_reference/RecallReady_Agent1_FDA_18_Starter.zip` | Exact 18 FDA records, 72 passages, source manifest/checksums |
-| `inventory_development.json` | `runtime/a2_development_18_v1/inventory_development.json` | Original selected 36 synthetic inventory rows |
-| `cases_development.json` | `runtime/a2_development_18_v1/cases_development.json` | 18 recall/case/inventory-set mappings |
-| `manifest.json` | `runtime/a2_development_18_v1/manifest.json` | Selected package identity, counts and hashes |
+| `RecallReady_Agent1_FDA_18_Starter.zip` | `data/source/RecallReady_Agent1_FDA_18_Starter.zip` | Exact 18 FDA records, 72 passages, source manifest/checksums |
+| `inventory_development.json` | `data/development/18_v1/inventory_development.json` | Original selected 36 synthetic inventory rows |
+| `cases_development.json` | `data/development/18_v1/cases_development.json` | 18 recall/case/inventory-set mappings |
+| `manifest.json` | `data/development/18_v1/manifest.json` | Selected package identity, counts and hashes |
 
 The FDA ZIP is read directly. Its relevant internal files include
 `01_FDA_Original_Source_18.json`, `03_Agent1_Evidence_Passages_72.jsonl`,
@@ -64,9 +63,9 @@ The original package directory must contain:
 With the FDA ZIP already placed, run from the repository root:
 
 ```bash
-.venv/bin/python -B development_inventory.py \
+.venv/bin/python -B -m recallready.agent2.development_inventory \
   "/path/to/RecallReady_FDA_Retail_Datasets_v1" \
-  runtime/a2_development_18_v1
+  data/development/18_v1
 ```
 
 Use only an approved original package. The selector checks its hashes, joins

@@ -5,9 +5,9 @@ import hashlib
 
 import pytest
 
-from a3_agent import plan_response
-from a4_checks import run_deterministic_checks
-from inventory_store import InventoryStore
+from recallready.agent3.agent import plan_response
+from recallready.agent4.checks import run_deterministic_checks
+from recallready.agent2.inventory_store import InventoryStore
 from test_a1_service import store
 from test_a3_coordinator import run_graph
 

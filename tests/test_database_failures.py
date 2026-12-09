@@ -5,10 +5,10 @@ import sqlite3
 
 import pytest
 
-from a1_service import A1RunError, run_a1
-from fda_store import FDAStore, StoreError, build_fda_store
-from interpreter import Budget, InterpretationError, main
-from source import GROUP_A, GROUP_C
+from recallready.agent1.service import A1RunError, run_a1
+from recallready.evidence.fda_store import FDAStore, StoreError, build_fda_store
+from recallready.agent1.interpreter import Budget, InterpretationError, main
+from recallready.evidence.source import GROUP_A, GROUP_C
 from test_a1_service import fixture_output, points_for, retriever_for, store
 from test_interpreter import client_for, proposal
 
@@ -163,7 +163,7 @@ def test_cli_closes_owned_resources_on_failure(tmp_path, monkeypatch, capsys, fa
     def make_client(**kwargs):
         if failure == "client-setup": raise RuntimeError("simulated setup failure")
         return client
-    monkeypatch.setattr("interpreter.OpenAI", make_client)
+    monkeypatch.setattr("recallready.agent1.interpreter.OpenAI", make_client)
     if failure == "summary":
         def unavailable(self):
             raise InterpretationError("Usage ledger summary unavailable; do not infer zero usage")

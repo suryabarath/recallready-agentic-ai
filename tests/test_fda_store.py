@@ -6,16 +6,16 @@ import sqlite3
 
 import pytest
 
-from fda_store import FDAStore, StoreError, build_fda_store
-from group_c_contract import validate_group_c_result
-from group_c_interpreter import interpret_group_c
-from interpreter import Budget, interpret, main
-from source import DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, FIELDS, Source
+from recallready.evidence.fda_store import FDAStore, StoreError, build_fda_store
+from recallready.agent1.group_c_contract import validate_group_c_result
+from recallready.agent1.group_c_interpreter import interpret_group_c
+from recallready.agent1.interpreter import Budget, interpret, main
+from recallready.evidence.source import DEFAULT_ARCHIVE, DEVELOPMENT_RECORDS, FIELDS, Source
 from test_group_c_contract import example as group_c_example
 from test_group_c_interpreter import proposal as group_c_proposal
 from test_interpreter import client_for, proposal as a_b_proposal
 from test_task02b import EXAMPLES, ctx
-from validation import validate_result
+from recallready.agent1.validation import validate_result
 
 
 def test_all_18_records_and_72_passages_round_trip(tmp_path):
@@ -107,7 +107,7 @@ def test_paid_cli_can_select_exact_sqlite_store_offline(tmp_path, monkeypatch, c
     seen = []
     monkeypatch.setenv("OPENAI_API_KEY", "offline-test-key")
     with client_for([(json.dumps(a_b_proposal(0)), "completed")], seen) as client:
-        monkeypatch.setattr("interpreter.OpenAI", lambda **kwargs: client)
+        monkeypatch.setattr("recallready.agent1.interpreter.OpenAI", lambda **kwargs: client)
         assert main(["--recall", DEVELOPMENT_RECORDS[0], "--allow-paid-call",
                      "--fda-store", str(path), "--ledger", str(tmp_path / "usage.sqlite")]) == 0
     result, _ = json.JSONDecoder().raw_decode(capsys.readouterr().out)

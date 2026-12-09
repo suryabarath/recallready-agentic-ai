@@ -10,25 +10,20 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import sys
 import tempfile
 from uuid import uuid4
 
 from openai import OpenAI
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from case_state import CaseState
-from coordinator import A1Coordinator
-from development_inventory import load_development_package
-from fda_store import FDAStore
-from inventory_loader import build_inventory_store
-from inventory_store import InventoryStore
-from interpreter import Budget
-from qdrant_a1 import QdrantA1
-from source import Source
+from recallready.coordinator.case_state import CaseState
+from recallready.coordinator.workflow import A1Coordinator
+from recallready.agent2.development_inventory import load_development_package
+from recallready.evidence.fda_store import FDAStore
+from recallready.agent2.inventory_loader import build_inventory_store
+from recallready.agent2.inventory_store import InventoryStore
+from recallready.agent1.interpreter import Budget
+from recallready.evidence.qdrant_a1 import QdrantA1
+from recallready.evidence.source import Source
 
 
 RECALL = "H-0011-2027"
